@@ -206,8 +206,8 @@ h1, h2, h3, h4, .logo-text, .section-label {
   overflow: hidden;
 }
 
-/* Fundo Fluido restrito apenas ao Hero */
-.hero-fluid-bg {
+/* Animated Mesh Gradient (Hero) */
+.hero-mesh-bg {
   position: absolute;
   top: 0;
   left: 0;
@@ -215,56 +215,77 @@ h1, h2, h3, h4, .logo-text, .section-label {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  background-color: #030010;
+  background-color: #030010; /* Deep dark base */
   overflow: hidden;
 }
 
-.beam {
+.mesh-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
-  -webkit-filter: blur(120px);
+  filter: blur(140px);
+  -webkit-filter: blur(140px);
   mix-blend-mode: screen;
-  opacity: 0.7;
-}
-.beam-1 {
-  width: 120vw;
-  height: 80vh;
-  background: radial-gradient(ellipse, #3000ff, #7c3aed);
-  top: 10%;
-  left: -20%;
-  transform: rotate(-15deg);
-  animation: fluidFlow 25s infinite alternate ease-in-out;
-}
-.beam-2 {
-  width: 100vw;
-  height: 100vh;
-  background: radial-gradient(ellipse, #00f2fe, #4facfe);
-  bottom: -20%;
-  right: -20%;
-  animation: fluidFlow 30s infinite alternate-reverse ease-in-out;
-}
-.beam-3 {
-  width: 80vw;
-  height: 60vh;
-  background: radial-gradient(ellipse, #ff007a, #7c3aed);
-  top: -10%;
-  right: 10%;
-  animation: fluidFlow 20s infinite alternate ease-in-out;
-}
-.beam-4 {
-  width: 90vw;
-  height: 50vh;
-  background: radial-gradient(ellipse, #00C9FF, #92FE9D);
-  bottom: 10%;
-  left: 10%;
-  animation: fluidFlow 28s infinite alternate ease-in-out;
+  opacity: 0.85;
+  animation: meshFlow 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 
-@keyframes fluidFlow {
-  0% { transform: translateY(0) scale(1) rotate(0deg); }
-  50% { transform: translateY(-30px) scale(1.05) rotate(3deg); }
-  100% { transform: translateY(20px) scale(0.95) rotate(-3deg); }
+.mesh-blob-1 {
+  width: 120vw;
+  height: 120vh;
+  background: radial-gradient(circle, #3000ff 0%, transparent 70%);
+  top: -30%;
+  left: -20%;
+  animation-duration: 25s;
+  animation-delay: 0s;
+}
+
+.mesh-blob-2 {
+  width: 140vw;
+  height: 140vh;
+  background: radial-gradient(circle, #7c3aed 0%, transparent 60%);
+  bottom: -40%;
+  right: -30%;
+  animation-duration: 32s;
+  animation-delay: -5s;
+  transform-origin: bottom right;
+}
+
+.mesh-blob-3 {
+  width: 110vw;
+  height: 110vh;
+  background: radial-gradient(circle, #00f2fe 0%, transparent 65%);
+  top: 10%;
+  left: 30%;
+  animation-duration: 22s;
+  animation-delay: -12s;
+}
+
+.mesh-blob-4 {
+  width: 150vw;
+  height: 100vh;
+  background: radial-gradient(circle, #ff007a 0%, transparent 75%);
+  top: 50%;
+  left: -40%;
+  animation-duration: 28s;
+  animation-delay: -18s;
+}
+
+.mesh-blob-5 {
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle, #4facfe 0%, transparent 60%);
+  bottom: 0%;
+  right: 10%;
+  animation-duration: 26s;
+  animation-delay: -8s;
+}
+
+@keyframes meshFlow {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(15vw, -10vh) scale(1.1) rotate(15deg); }
+  66% { transform: translate(-10vw, 15vh) scale(0.9) rotate(-15deg); }
+  100% { transform: translate(5vw, 5vh) scale(1.15) rotate(5deg); }
 }
 
 .grid-lines {
