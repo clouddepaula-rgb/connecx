@@ -46,65 +46,69 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero">
-    <div class="hero-bg">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
+    <!-- Hero Exclusive Fluid Background -->
+    <div class="hero-fluid-bg">
+      <div class="beam beam-1"></div>
+      <div class="beam beam-2"></div>
+      <div class="beam beam-3"></div>
+      <div class="beam beam-4"></div>
       <div class="grid-lines"></div>
       <div class="noise-overlay"></div>
     </div>
 
-    <div class="hero-content">
-      <div class="hero-badge reveal" data-i18n="hero_badge">⚡ Full-Stack Engineer · System Architect</div>
+    <!-- Massive Glass Pane só para a Hero -->
+    <div class="hero-glass-pane">
+      <div class="hero-content">
+        <div class="hero-badge reveal" data-i18n="hero_badge">⚡ Full-Stack Engineer · System Architect</div>
 
-      <h1 class="hero-title reveal" style="--d:0.1s">
-        <span class="line-1" data-i18n="hero_h1_line1">Building scalable systems</span><br>
-        <span class="gradient-text" data-i18n="hero_h1_line2">with high-fidelity engineering.</span>
-      </h1>
+        <h1 class="hero-title reveal" style="--d:0.1s">
+          <span class="line-1" data-i18n="hero_h1_line1">Building scalable systems</span><br>
+          <span class="gradient-text" data-i18n="hero_h1_line2">with high-fidelity engineering.</span>
+        </h1>
 
-      <p class="hero-sub reveal" style="--d:0.2s" data-i18n="hero_sub">
-        I bridge the gap between clean database design, robust backends, and pixel-perfect frontends. Specialist in AI-accelerated flows (Vibe Coding) for high-performance deployment.
-      </p>
+        <p class="hero-sub reveal" style="--d:0.2s" data-i18n="hero_sub">
+          I bridge the gap between clean database design, robust backends, and pixel-perfect frontends. Specialist in AI-accelerated flows (Vibe Coding) for high-performance deployment.
+        </p>
 
-      <div class="hero-actions reveal" style="--d:0.3s">
-        <a href="#projetos" class="btn-primary" data-i18n="hero_cta1">Explore Systems</a>
-        <a href="#" class="btn-ghost" id="heroWhatsappBtn" target="_blank" rel="noopener" data-i18n="hero_cta2">Get In Touch</a>
-      </div>
-
-      <div class="hero-stats reveal" style="--d:0.4s">
-        <div class="stat">
-          <span class="stat-num" data-i18n="stat1_num">98+</span>
-          <span class="stat-label" data-i18n="stat1_label">Avg Lighthouse Score</span>
+        <div class="hero-actions reveal" style="--d:0.3s">
+          <a href="#projetos" class="btn-primary" data-i18n="hero_cta1">Explore Systems</a>
+          <a href="#" class="btn-ghost" id="heroWhatsappBtn" target="_blank" rel="noopener" data-i18n="hero_cta2">Get In Touch</a>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num" data-i18n="stat2_num">Supabase</span>
-          <span class="stat-label" data-i18n="stat2_label">Secure Backend Stacks</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num" data-i18n="stat3_num">3x</span>
-          <span class="stat-label" data-i18n="stat3_label">Velocity with Vibe Coding</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- Interactive Terminal Card -->
-    <div class="hero-code-card reveal" style="--d:0.5s" id="interactiveTerminal">
-      <div class="code-card-header">
-        <div class="browser-dots">
-          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-        </div>
-        <div class="terminal-tabs">
-          <button class="t-tab active" data-tab="arch">architecture.ts</button>
-          <button class="t-tab" data-tab="schema">schema.sql</button>
-          <button class="t-tab" data-tab="security">security.ts</button>
-          <button class="t-tab" data-tab="prompt">prompt.md</button>
+        <div class="hero-stats reveal" style="--d:0.4s">
+          <div class="stat">
+            <span class="stat-num" data-i18n="stat1_num">98+</span>
+            <span class="stat-label" data-i18n="stat1_label">Avg Lighthouse Score</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-i18n="stat2_num">Supabase</span>
+            <span class="stat-label" data-i18n="stat2_label">Secure Backend Stacks</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-i18n="stat3_num">3x</span>
+            <span class="stat-label" data-i18n="stat3_label">Velocity with Vibe Coding</span>
+          </div>
         </div>
       </div>
-      <div class="terminal-content">
-        <!-- Tab 1: Architecture -->
-        <pre class="code-body t-code active" id="code-arch"><span class="c-purple">import</span> { createClient } <span class="c-purple">from</span> <span class="c-orange">'@supabase/supabase-js'</span>;
+
+      <!-- Interactive Terminal Card -->
+      <div class="hero-code-card reveal" style="--d:0.5s" id="interactiveTerminal">
+        <div class="code-card-header">
+          <div class="browser-dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          </div>
+          <div class="terminal-tabs">
+            <button class="t-tab active" data-tab="arch">architecture.ts</button>
+            <button class="t-tab" data-tab="schema">schema.sql</button>
+            <button class="t-tab" data-tab="security">security.ts</button>
+            <button class="t-tab" data-tab="prompt">prompt.md</button>
+          </div>
+        </div>
+        <div class="terminal-content">
+          <!-- Tab 1: Architecture -->
+          <pre class="code-body t-code active" id="code-arch"><span class="c-purple">import</span> { createClient } <span class="c-purple">from</span> <span class="c-orange">'@supabase/supabase-js'</span>;
 
 <span class="c-purple">export const</span> <span class="c-blue">fetchPipeline</span> = <span class="c-purple">async</span> (table: <span class="c-orange">string</span>) =&gt; {
   <span class="c-purple">const</span> db = createClient(URL, ANON_KEY);
@@ -118,8 +122,8 @@
   <span class="c-purple">return</span> data;
 };</pre>
 
-        <!-- Tab 2: Schema -->
-        <pre class="code-body t-code" id="code-schema"><span class="c-purple">CREATE TABLE</span> <span class="c-blue">portfolio_apps</span> (
+          <!-- Tab 2: Schema -->
+          <pre class="code-body t-code" id="code-schema"><span class="c-purple">CREATE TABLE</span> <span class="c-blue">portfolio_apps</span> (
   id <span class="c-green">SERIAL</span> PRIMARY KEY,
   title <span class="c-green">TEXT</span> NOT NULL,
   active <span class="c-green">BOOLEAN</span> DEFAULT true,
@@ -132,8 +136,8 @@
   <span class="c-purple">ON</span> portfolio_apps <span class="c-purple">FOR SELECT</span> 
   <span class="c-purple">USING</span> (<span class="c-purple">true</span>);</pre>
 
-        <!-- Tab 3: Security -->
-        <pre class="code-body t-code" id="code-security"><span class="c-purple">import</span> helmet <span class="c-purple">from</span> <span class="c-orange">'helmet'</span>;
+          <!-- Tab 3: Security -->
+          <pre class="code-body t-code" id="code-security"><span class="c-purple">import</span> helmet <span class="c-purple">from</span> <span class="c-orange">'helmet'</span>;
 <span class="c-purple">import</span> cors <span class="c-purple">from</span> <span class="c-orange">'cors'</span>;
 
 <span class="c-purple">const</span> securityLayer = [
@@ -146,8 +150,8 @@
   rateLimit({ windowMs: 15 * 60 * 1000, max: 100 })
 ];</pre>
 
-        <!-- Tab 4: Prompt -->
-        <pre class="code-body t-code" id="code-prompt"><span class="c-green"># Vibe Coding Parameters</span>
+          <!-- Tab 4: Prompt -->
+          <pre class="code-body t-code" id="code-prompt"><span class="c-green"># Vibe Coding Parameters</span>
 - <span class="c-orange">Engine:</span> Claude 3.5 Sonnet / Antigravity Model
 - <span class="c-orange">Rules:</span> Zero-bloat, strict RLS validations, AVIF graphics
 - <span class="c-orange">Workflow:</span> Declarative UI + asynchronous database state
@@ -155,10 +159,11 @@
 <span class="c-purple">System Prompt:</span> "Generate a pixel-perfect, 
 glassmorphic Bento Grid interface utilizing HSL 
 tailored styles and pure reactive event coordinates."</pre>
-      </div>
-      <div class="code-status">
-        <span class="pulse-dot"></span>
-        <span class="c-green" data-i18n="code_status">System Active & Secure</span>
+        </div>
+        <div class="code-status">
+          <span class="pulse-dot"></span>
+          <span class="c-green" data-i18n="code_status">System Active & Secure</span>
+        </div>
       </div>
     </div>
   </section>

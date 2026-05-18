@@ -4,7 +4,7 @@
    ================================================================ */
 
 :root {
-  --bg-deep: #0a0a0c;
+  --bg-deep: #050508;
   --bg-card: #121216;
   --bg-card-hover: #16161c;
   --border: rgba(255, 255, 255, 0.05);
@@ -201,51 +201,72 @@ h1, h2, h3, h4, .logo-text, .section-label {
   justify-content: center;
   align-items: center;
   padding: 140px 24px 80px;
-  max-width: 1200px;
+  max-width: 100vw;
   margin: 0 auto;
+  overflow: hidden;
 }
-.hero-bg {
+
+/* Fundo Fluido restrito apenas ao Hero */
+.hero-fluid-bg {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: -1;
-  overflow: hidden;
+  z-index: 0;
   pointer-events: none;
+  background-color: #030010;
+  overflow: hidden;
 }
-.orb {
+
+.beam {
   position: absolute;
   border-radius: 50%;
-  filter: blur(140px);
-  -webkit-filter: blur(140px);
+  filter: blur(120px);
+  -webkit-filter: blur(120px);
   mix-blend-mode: screen;
-  opacity: 0.22;
+  opacity: 0.7;
 }
-.orb-1 {
-  width: 500px;
-  height: 500px;
-  background: var(--accent);
+.beam-1 {
+  width: 120vw;
+  height: 80vh;
+  background: radial-gradient(ellipse, #3000ff, #7c3aed);
+  top: 10%;
+  left: -20%;
+  transform: rotate(-15deg);
+  animation: fluidFlow 25s infinite alternate ease-in-out;
+}
+.beam-2 {
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse, #00f2fe, #4facfe);
+  bottom: -20%;
+  right: -20%;
+  animation: fluidFlow 30s infinite alternate-reverse ease-in-out;
+}
+.beam-3 {
+  width: 80vw;
+  height: 60vh;
+  background: radial-gradient(ellipse, #ff007a, #7c3aed);
   top: -10%;
+  right: 10%;
+  animation: fluidFlow 20s infinite alternate ease-in-out;
+}
+.beam-4 {
+  width: 90vw;
+  height: 50vh;
+  background: radial-gradient(ellipse, #00C9FF, #92FE9D);
+  bottom: 10%;
   left: 10%;
-  animation: orbFloat 25s infinite alternate ease-in-out;
+  animation: fluidFlow 28s infinite alternate ease-in-out;
 }
-.orb-2 {
-  width: 600px;
-  height: 600px;
-  background: var(--neon-purple);
-  bottom: -15%;
-  right: 5%;
-  animation: orbFloat 30s infinite alternate-reverse ease-in-out;
+
+@keyframes fluidFlow {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  50% { transform: translateY(-30px) scale(1.05) rotate(3deg); }
+  100% { transform: translateY(20px) scale(0.95) rotate(-3deg); }
 }
-.orb-3 {
-  width: 400px;
-  height: 400px;
-  background: var(--neon-cyan);
-  top: 30%;
-  right: 25%;
-  animation: orbFloat 22s infinite alternate ease-in-out;
-}
+
 .grid-lines {
   position: absolute;
   width: 100%;
@@ -262,8 +283,26 @@ h1, h2, h3, h4, .logo-text, .section-label {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
   z-index: 10;
+}
+
+/* Placa de Vidro da Hero */
+.hero-glass-pane {
+  background: rgba(10, 10, 16, 0.4);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255,255,255,0.15);
+  padding: 80px 40px;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .hero-content {
