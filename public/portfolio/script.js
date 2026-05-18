@@ -1,75 +1,75 @@
 /* ================================================================
    PORTFOLIO PRIVADO — Gabriel de Paula
-   Script: i18n, Supabase fetch, render dinâmico, scroll reveal
+   Script: i18n Técnico, Spotlight Tracker, Terminal interativo
    ================================================================ */
 
-// ─── TRANSLATIONS ─────────────────────────────────────────
+// ─── TRANSLATIONS FOCADAS EM EMPRESAS E RECRUTADORES ────────
 const i18n = {
   pt: {
-    nav_tag:"Portfólio Privado", nav_cta:"Falar comigo",
-    hero_badge:"⚡ Desenvolvedor Full Stack · Vibe Coder",
-    hero_h1_line1:"Construo o digital", hero_h1_line2:"que outros apenas prometem.",
-    hero_sub:"Gabriel de Paula. Desenvolvedor que une IA, velocidade e código real\npara entregar landing pages, apps e sistemas do zero — sem enrolação.",
-    hero_cta1:"Ver projetos →", hero_cta2:"Falar no WhatsApp",
-    stat1_num:"20+", stat1_label:"Projetos entregues",
-    stat2_num:"5", stat2_label:"IAs no processo",
-    stat3_num:"3x", stat3_label:"Velocidade tradicional",
-    footer_copy:"© 2026 Gabriel de Paula · Connecx", code_status:"Rodando em produção",
-    skills_label:"Stack & Habilidades", skills_h2:"Tecnologia como vantagem competitiva.",
-    skills_p:"Cada ferramenta aqui tem um propósito. Usadas juntas, entregam resultado acima do padrão.",
-    ai_bar_label:"IAs no processo:",
-    proj_label:"Projetos", proj_h2:"O que já foi construído.", proj_sub:"Clique em um projeto para ver ao vivo.",
+    nav_tag:"Painel de Engenharia", nav_cta:"Falar no WhatsApp",
+    hero_badge:"⚡ Engenheiro Full-Stack · Arquiteto de Sistemas",
+    hero_h1_line1:"Construindo sistemas robustos", hero_h1_line2:"com engenharia de alta fidelidade.",
+    hero_sub:"Gabriel de Paula. Unindo Next.js 15, Supabase, Postgres e fluxos avançados de Inteligência Artificial (Vibe Coding) para entregar ecossistemas escaláveis e seguros.",
+    hero_cta1:"Ver Projetos →", hero_cta2:"Iniciar Sessão de Build",
+    stat1_num:"98+", stat1_label:"Performance Média Lighthouse",
+    stat2_num:"PostgreSQL", stat2_label:"Backends Seguros & RLS",
+    stat3_num:"3x", stat3_label:"Velocidade via Vibe Coding",
+    footer_copy:"© 2026 Gabriel de Paula · System Architect", code_status:"Sistema Ativo & Seguro",
+    skills_label:"Ecosystem & Stack", skills_h2:"Tecnologia orientada a resultados e segurança.",
+    skills_p:"Cada ferramenta é selecionada de forma estratégica para maximizar escalabilidade, segurança de dados e tempo de carregamento real.",
+    ai_bar_label:"Aceleradores de IA:",
+    proj_label:"Showcase", proj_h2:"Aplicações Desenvolvidas", proj_sub:"Explore os sistemas interativos diretamente em nosso simulador de console web.",
     visit_live:"Visitar ao vivo ↗",
-    apps_label:"Aplicações", apps_h2:"Aplicações reais em produção.", apps_sub:"Soluções completas — do banco de dados à interface.",
-    process_label:"Processo", process_h2:"Da ideia ao ar — sem burocracia.",
-    cta_label:"Contato", cta_h2:"Gostou do que viu?\nVamos construir juntos.",
-    cta_p:"Me conta sua ideia. Orçamento rápido, resposta no mesmo dia.",
-    cta_btn:"Falar no WhatsApp →", cta_note:"Resposta rápida. Orçamento sem enrolação.",
-    view_project:"Ver projeto →", view_app:"Ver aplicação →",
+    apps_label:"Aplicações", apps_h2:"Sistemas Full-Stack em Produção", apps_sub:"SaaS robustos, dashboards de monitoramento e arquiteturas prontas de mercado.",
+    process_label:"Metodologia", process_h2:"Engenharia ágil e pragmática.",
+    cta_label:"Contato", cta_h2:"Interessado em escalar sua equipe?\nVamos iniciar uma sessão de build.",
+    cta_p:"Me envie suas especificações técnicas de sistema ou escopo de projeto. Resposta rápida.",
+    cta_btn:"Iniciar Sessão de Build →", cta_note:"Orçamento rápido. Sem termos vagos ou enrolação.",
+    view_project:"Analisar Sistema →", view_app:"Explorar Aplicação →",
   },
   en: {
-    nav_tag:"Private Portfolio", nav_cta:"Talk to me",
-    hero_badge:"⚡ Full Stack Developer · Vibe Coder",
-    hero_h1_line1:"I build the digital", hero_h1_line2:"others only promise.",
-    hero_sub:"Gabriel de Paula. Developer combining AI, speed and real code\nto deliver landing pages, apps and systems from scratch — no nonsense.",
-    hero_cta1:"See projects →", hero_cta2:"Chat on WhatsApp",
-    stat1_num:"20+", stat1_label:"Projects delivered",
-    stat2_num:"5", stat2_label:"AIs in the process",
-    stat3_num:"3x", stat3_label:"Traditional speed",
-    footer_copy:"© 2026 Gabriel de Paula · Connecx", code_status:"Running in production",
-    skills_label:"Stack & Skills", skills_h2:"Technology as a competitive advantage.",
-    skills_p:"Every tool here has a purpose. Used together, they deliver above-standard results.",
-    ai_bar_label:"AIs in the process:",
-    proj_label:"Projects", proj_h2:"What has already been built.", proj_sub:"Click a project to see it live.",
+    nav_tag:"Engineering Console", nav_cta:"Chat on WhatsApp",
+    hero_badge:"⚡ Full-Stack Engineer · System Architect",
+    hero_h1_line1:"Building scalable systems", hero_h1_line2:"with high-fidelity engineering.",
+    hero_sub:"Gabriel de Paula. Blending Next.js 15, Supabase, Postgres, and advanced AI agent workflows (Vibe Coding) to deliver secure, highly-scalable software ecosystems.",
+    hero_cta1:"Explore Systems →", hero_cta2:"Start Build Session",
+    stat1_num:"98+", stat1_label:"Average Lighthouse Score",
+    stat2_num:"PostgreSQL", stat2_label:"Secure DBs & RLS",
+    stat3_num:"3x", stat3_label:"Velocity with Vibe Coding",
+    footer_copy:"© 2026 Gabriel de Paula · System Architect", code_status:"System Active & Secure",
+    skills_label:"Ecosystem & Stack", skills_h2:"Technology built for scalability and safety.",
+    skills_p:"Every technology is strategically picked to optimize execution speed, data security, and seamless user experiences.",
+    ai_bar_label:"AI Accelerators:",
+    proj_label:"Showcase", proj_h2:"Engineered Applications", proj_sub:"Explore interactive web applications directly in our simulated browser viewport.",
     visit_live:"Visit live ↗",
-    apps_label:"Applications", apps_h2:"Real applications in production.", apps_sub:"Complete solutions — from database to interface.",
-    process_label:"Process", process_h2:"From idea to live — no bureaucracy.",
-    cta_label:"Contact", cta_h2:"Liked what you saw?\nLet's build together.",
-    cta_p:"Tell me your idea. Quick quote, same-day response.",
-    cta_btn:"Chat on WhatsApp →", cta_note:"Fast response. No-nonsense quote.",
-    view_project:"View project →", view_app:"View application →",
+    apps_label:"Applications", apps_h2:"Active Full-Stack Systems", apps_sub:"Production SaaS platforms, telemetry dashboards, and market-ready backends.",
+    process_label:"Methodology", process_h2:"Pragmatic & agile system design.",
+    cta_label:"Contact", cta_h2:"Looking to scale your tech team?\nLet's initiate a build session.",
+    cta_p:"Send over your database models, API scopes, or feature specs. Response same day.",
+    cta_btn:"Initiate Build Session →", cta_note:"Fast callback. No vague fluff or technical jargon.",
+    view_project:"Analyze System →", view_app:"Explore Application →",
   },
   es: {
-    nav_tag:"Portafolio Privado", nav_cta:"Hablar conmigo",
-    hero_badge:"⚡ Desarrollador Full Stack · Vibe Coder",
-    hero_h1_line1:"Construyo lo digital", hero_h1_line2:"que otros solo prometen.",
-    hero_sub:"Gabriel de Paula. Desarrollador que une IA, velocidad y código real\npara entregar landing pages, apps y sistemas desde cero — sin rodeos.",
-    hero_cta1:"Ver proyectos →", hero_cta2:"Chatear en WhatsApp",
-    stat1_num:"20+", stat1_label:"Proyectos entregados",
-    stat2_num:"5", stat2_label:"IAs en el proceso",
-    stat3_num:"3x", stat3_label:"Velocidad tradicional",
-    footer_copy:"© 2026 Gabriel de Paula · Connecx", code_status:"Corriendo en producción",
-    skills_label:"Stack y Habilidades", skills_h2:"Tecnología como ventaja competitiva.",
-    skills_p:"Cada herramienta aquí tiene un propósito. Usadas juntas, entregan resultados por encima del estándar.",
-    ai_bar_label:"IAs en el proceso:",
-    proj_label:"Proyectos", proj_h2:"Lo que ya fue construido.", proj_sub:"Haz clic en un proyecto para verlo en vivo.",
+    nav_tag:"Consola de Ingeniería", nav_cta:"Hablar en WhatsApp",
+    hero_badge:"⚡ Ingeniero Full-Stack · Arquitecto de Sistemas",
+    hero_h1_line1:"Construyendo sistemas robustos", hero_h1_line2:"con ingeniería de alta fidelidad.",
+    hero_sub:"Gabriel de Paula. Uniendo Next.js 15, Supabase, Postgres y flujos avanzados de IA (Vibe Coding) para entregar ecosistemas de software escalables y seguros.",
+    hero_cta1:"Ver Proyectos →", hero_cta2:"Iniciar Sesión de Build",
+    stat1_num:"98+", stat1_label:"Rendimiento Medio Lighthouse",
+    stat2_num:"PostgreSQL", stat2_label:"Backends Seguros y RLS",
+    stat3_num:"3x", stat3_label:"Velocidad con Vibe Coding",
+    footer_copy:"© 2026 Gabriel de Paula · System Architect", code_status:"Sistema Activo y Seguro",
+    skills_label:"Ecosystem & Stack", skills_h2:"Tecnología orientada a resultados y seguridad.",
+    skills_p:"Cada herramienta es seleccionada estratégicamente para maximizar la velocidad de ejecución y la seguridad de datos.",
+    ai_bar_label:"Aceleradores de IA:",
+    proj_label:"Showcase", proj_h2:"Aplicaciones Desarrolladas", proj_sub:"Explore los sistemas interactivos directamente en nuestro simulador de consola web.",
     visit_live:"Visitar en vivo ↗",
-    apps_label:"Aplicaciones", apps_h2:"Aplicaciones reales en producción.", apps_sub:"Soluciones completas — de la base de datos a la interfaz.",
-    process_label:"Proceso", process_h2:"De la idea al aire — sin burocracia.",
-    cta_label:"Contacto", cta_h2:"¿Te gustó lo que viste?\nConstruyamos juntos.",
-    cta_p:"Cuéntame tu idea. Presupuesto rápido, respuesta el mismo día.",
-    cta_btn:"Chatear en WhatsApp →", cta_note:"Respuesta rápida. Presupuesto sin rodeos.",
-    view_project:"Ver proyecto →", view_app:"Ver aplicación →",
+    apps_label:"Aplicaciones", apps_h2:"Sistemas Full-Stack en Producción", apps_sub:"Plataformas SaaS robustas, paneles de telemetría y arquitecturas listas de mercado.",
+    process_label:"Metodología", process_h2:"Ingeniería ágil y pragmática.",
+    cta_label:"Contacto", cta_h2:"¿Interesado en escalar su equipo?\nIniciemos una sesión de build.",
+    cta_p:"Envíeme sus esquemas de base de datos o requisitos de APIs. Respuesta rápida.",
+    cta_btn:"Iniciar Sesión de Build →", cta_note:"Respuesta en el día. Sin rodeos técnicos.",
+    view_project:"Analizar Sistema →", view_app:"Explorar Aplicación →",
   }
 };
 
@@ -139,8 +139,39 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
+// ─── INTERACTIVE HERO TERMINAL ───────────────────────────
+const terminalTabs = document.querySelectorAll('.t-tab');
+const terminalCodes = document.querySelectorAll('.t-code');
+terminalTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    terminalTabs.forEach(t => t.classList.remove('active'));
+    terminalCodes.forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.getAttribute('data-tab');
+    const codeEl = document.getElementById(`code-${target}`);
+    if (codeEl) codeEl.classList.add('active');
+  });
+});
+
+// ─── MOUSE SPOTLIGHT EFFECT (DRIBBBLE STYLE) ─────────────
+function initSpotlightEffect() {
+  const cards = document.querySelectorAll('.spotlight-card');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+    });
+  });
+}
+
 // ─── INIT DINÂMICO ──────────────────────────────────────
-document.addEventListener('DOMContentLoaded', async () => { await loadDynamicPortfolio(); });
+document.addEventListener('DOMContentLoaded', async () => { 
+  await loadDynamicPortfolio(); 
+  initSpotlightEffect();
+});
 
 async function loadDynamicPortfolio() {
   const [config, siteConfig, skills, processSteps, projects, apps] = await Promise.all([
@@ -154,7 +185,7 @@ async function loadDynamicPortfolio() {
 
   // WhatsApp dinâmico
   const waNumber = (config && config.whatsapp_number) || (siteConfig && siteConfig.whatsapp_number) || '5513988169425';
-  const waMessage = (config && config.whatsapp_message) || (siteConfig && siteConfig.whatsapp_message) || 'Oi Gabriel, vi seu portfólio!';
+  const waMessage = (config && config.whatsapp_message) || (siteConfig && siteConfig.whatsapp_message) || 'Oi Gabriel, vi seu portfólio de engenharia e gostaria de bater um papo!';
   const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
   ['navCtaBtn','heroWhatsappBtn','ctaWhatsappBtn'].forEach(id => {
     const el = document.getElementById(id);
@@ -197,20 +228,31 @@ async function loadDynamicPortfolio() {
   applyLang(currentLang);
 }
 
-// ─── RENDER: SKILLS ─────────────────────────────────────
+// ─── RENDER: SKILLS (BENTO GRID STYLE) ───────────────────
 function renderSkills(skills) {
-  const grid = document.getElementById('skillsGrid');
+  const grid = document.getElementById('skillsBentoGrid');
   if (!grid) return;
-  grid.innerHTML = skills.map((s,i) => `
-    <div class="skill-card reveal" style="--d:${(i*.06).toFixed(2)}s">
-      <div class="skill-icon">${s.icon}</div>
+  
+  grid.innerHTML = skills.map((s,i) => {
+    // Definimos os dois primeiros cards (ou cards alternados) como amplos (bento-wide)
+    const isWide = i === 0 || i === 3;
+    const wideClass = isWide ? 'bento-wide' : '';
+    
+    return `
+    <div class="bento-card spotlight-card ${wideClass} reveal" style="--d:${(i*.06).toFixed(2)}s">
+      <div class="bento-glow"></div>
+      <div class="bento-icon">${s.icon || '🚀'}</div>
       <h3 data-i18n="sk${i+1}_title">${s.title}</h3>
       <p data-i18n="sk${i+1}_desc">${s.description}</p>
       <div class="skill-tools">
-        ${s.tools.split(',').map(t => `<span>${t.trim()}</span>`).join('')}
+        ${(s.tools || '').split(',').filter(t=>t.trim()).map(t => `<span>${t.trim()}</span>`).join('')}
       </div>
     </div>
-  `).join('');
+    `;
+  }).join('');
+  
+  // Re-iniciar o Spotlight para os novos cards injetados
+  initSpotlightEffect();
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
