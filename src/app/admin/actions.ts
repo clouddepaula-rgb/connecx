@@ -160,4 +160,83 @@ export async function deleteDifferential(id: number) {
   }
 }
 
-// Adicionar mais conforme necessário para portfólio, processos etc.
+// ─── Portfolio Privado: Skills ───
+export async function upsertPortfolioSkill(data: any) {
+  try {
+    const supabase = await createClient()
+    const { error } = await supabase.from('portfolio_skills').upsert(data)
+    if (error) throw error
+    revalidatePath('/')
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
+export async function deletePortfolioSkill(id: number) {
+  try {
+    const supabase = await createClient()
+    const { error } = await supabase.from('portfolio_skills').delete().eq('id', id)
+    if (error) throw error
+    revalidatePath('/')
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
+// ─── Portfolio Privado: Apps ───
+export async function upsertPortfolioApp(data: any) {
+  try {
+    const supabase = await createClient()
+    const { error } = await supabase.from('portfolio_apps').upsert(data)
+    if (error) throw error
+    revalidatePath('/')
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
+export async function deletePortfolioApp(id: number) {
+  try {
+    const supabase = await createClient()
+    const { error } = await supabase.from('portfolio_apps').delete().eq('id', id)
+    if (error) throw error
+    revalidatePath('/')
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
+// ─── Portfolio Privado: Process ───
+export async function upsertPortfolioProcessStep(data: any) {
+  try {
+    const supabase = await createClient()
+    const { error } = await supabase.from('portfolio_process').upsert(data)
+    if (error) throw error
+    revalidatePath('/')
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
+export async function deletePortfolioProcessStep(id: number) {
+  try {
+    const supabase = await createClient()
+    const { error } = await supabase.from('portfolio_process').delete().eq('id', id)
+    if (error) throw error
+    revalidatePath('/')
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}

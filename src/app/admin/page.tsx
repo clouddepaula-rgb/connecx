@@ -5,7 +5,7 @@ export default async function AdminPage() {
   const supabase = await createClient()
 
   // Busca TODOS os dados para o dashboard e formulários
-  const [leadsRes, projectsRes, cardsRes, stepsRes, diffsRes, configRes, portfolioConfigRes] = await Promise.all([
+  const [leadsRes, projectsRes, cardsRes, stepsRes, diffsRes, configRes, portfolioConfigRes, portfolioSkillsRes, portfolioAppsRes, portfolioProcessRes] = await Promise.all([
     supabase.from('leads').select('*').order('created_at', { ascending: false }),
     supabase.from('portfolio_projects').select('*').order('position'),
     supabase.from('target_cards').select('*').order('position'),
@@ -13,6 +13,9 @@ export default async function AdminPage() {
     supabase.from('differentials').select('*').order('position'),
     supabase.from('site_config').select('*').eq('id', 1).single(),
     supabase.from('portfolio_config').select('*').eq('id', 1).single(),
+    supabase.from('portfolio_skills').select('*').order('position'),
+    supabase.from('portfolio_apps').select('*').order('position'),
+    supabase.from('portfolio_process').select('*').order('position'),
   ])
 
   const initialData = {
@@ -23,6 +26,9 @@ export default async function AdminPage() {
     diffs: diffsRes.data || [],
     config: configRes.data || {},
     portfolioConfig: portfolioConfigRes.data || {},
+    portfolioSkills: portfolioSkillsRes.data || [],
+    portfolioApps: portfolioAppsRes.data || [],
+    portfolioProcess: portfolioProcessRes.data || [],
   }
 
   return <AdminDashboard initialData={initialData} />
