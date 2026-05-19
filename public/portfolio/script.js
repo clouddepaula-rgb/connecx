@@ -3,7 +3,8 @@
    Script: i18n Técnico, Spotlight Tracker, Terminal interativo
    ================================================================ */
 
-// ─── TRANSLATIONS FOCADAS EM EMPRESAS E RECRUTADORES const i18n = {
+// ─── TRANSLATIONS FOCADAS EM EMPRESAS E RECRUTADORES ────────
+const i18n = {
   pt: {
     page_title: "Gabriel de Paula — Engenheiro Full-Stack Sênior e Arquiteto de Sistemas",
     page_desc: "Arquitetura de ecossistemas, bancos de dados seguros, interfaces fluidas e desenvolvimento acelerado com inteligência artificial.",
