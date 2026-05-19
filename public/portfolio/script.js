@@ -3,9 +3,10 @@
    Script: i18n Técnico, Spotlight Tracker, Terminal interativo
    ================================================================ */
 
-// ─── TRANSLATIONS FOCADAS EM EMPRESAS E RECRUTADORES ────────
-const i18n = {
+// ─── TRANSLATIONS FOCADAS EM EMPRESAS E RECRUTADORES const i18n = {
   pt: {
+    page_title: "Gabriel de Paula — Engenheiro Full-Stack Sênior e Arquiteto de Sistemas",
+    page_desc: "Arquitetura de ecossistemas, bancos de dados seguros, interfaces fluidas e desenvolvimento acelerado com inteligência artificial.",
     nav_tag:"Painel de Engenharia", nav_cta:"Falar no WhatsApp",
     hero_badge:"⚡ Engenheiro Full-Stack · Arquiteto de Sistemas",
     hero_h1_line1:"Construindo sistemas robustos", hero_h1_line2:"com engenharia de alta fidelidade.",
@@ -26,8 +27,26 @@ const i18n = {
     cta_p:"Me envie suas especificações técnicas de sistema ou escopo de projeto. Resposta rápida.",
     cta_btn:"Iniciar Sessão de Build →", cta_note:"Orçamento rápido. Sem termos vagos ou enrolação.",
     view_project:"Analisar Sistema →", view_app:"Explorar Aplicação →",
+    sk1_title: "Vibe Coding & IA",
+    sk1_desc: "Desenvolvimento em fluxo com IAs: Lovable, Claude Code, Google Antigravity. Velocidade 3x acima do padrão tradicional.",
+    sk2_title: "Landing Pages & Sites",
+    sk2_desc: "Landing pages de alta conversão, sites institucionais e portfólios para diferentes nichos — do zero ao ar.",
+    sk3_title: "Aplicações Full Stack",
+    sk3_desc: "Apps completos com banco de dados, autenticação, real-time e processos de segurança implementados com IA.",
+    sk4_title: "Vídeos UGC",
+    sk4_desc: "Criação de criativos em UGC (User Generated Content) — vídeos autênticos que vendem e geram conexão real com a audiência.",
+    step1_title: "Briefing",
+    step1_desc: "Você apresenta a ideia. Direto ao ponto, sem formulário de 10 páginas.",
+    step2_title: "Estrutura",
+    step2_desc: "Decisão técnica e estratégica rápida. Stack certa para o seu caso.",
+    step3_title: "Construção",
+    step3_desc: "Desenvolvimento com IA em fluxo. Velocidade e qualidade no mesmo pacote.",
+    step4_title: "Entrega",
+    step4_desc: "Projeto no ar, testado e pronto para gerar resultado.",
   },
   en: {
+    page_title: "Gabriel de Paula — Senior Full-Stack Engineer & System Architect",
+    page_desc: "Ecosystem architecture, secure databases, high-fidelity UI/UX, and AI-accelerated vibe coding. Engineering scalable full-stack applications.",
     nav_tag:"Engineering Console", nav_cta:"Chat on WhatsApp",
     hero_badge:"⚡ Full-Stack Engineer · System Architect",
     hero_h1_line1:"Building scalable systems", hero_h1_line2:"with high-fidelity engineering.",
@@ -48,8 +67,26 @@ const i18n = {
     cta_p:"Send over your database models, API scopes, or feature specs. Response same day.",
     cta_btn:"Initiate Build Session →", cta_note:"Fast callback. No vague fluff or technical jargon.",
     view_project:"Analyze System →", view_app:"Explore Application →",
+    sk1_title: "Vibe Coding & AI",
+    sk1_desc: "Flow development with AIs: Lovable, Claude Code, Google Antigravity. Speed 3x above traditional standards.",
+    sk2_title: "Landing Pages & Websites",
+    sk2_desc: "High-conversion landing pages, institutional websites, and portfolios for different niches — from scratch to live.",
+    sk3_title: "Full Stack Applications",
+    sk3_desc: "Complete apps with databases, authentication, real-time updates, and security workflows implemented with AI.",
+    sk4_title: "UGC Videos",
+    sk4_desc: "Creation of UGC (User Generated Content) creatives — authentic videos that sell and generate a real connection with the audience.",
+    step1_title: "Briefing",
+    step1_desc: "You present the idea. Straight to the point, no 10-page forms.",
+    step2_title: "Structure",
+    step2_desc: "Quick technical and strategic decisions. The right tech stack for your case.",
+    step3_title: "Development",
+    step3_desc: "AI-driven flow development. Speed and quality in the same package.",
+    step4_title: "Launch",
+    step4_desc: "Project live, fully tested, and ready to drive results.",
   },
   es: {
+    page_title: "Gabriel de Paula — Ingeniero Full-Stack Senior y Arquitecto de Sistemas",
+    page_desc: "Arquitectura de ecosistemas, bases de datos seguras, interfaces fluidas y desarrollo acelerado con inteligencia artificial.",
     nav_tag:"Consola de Ingeniería", nav_cta:"Hablar en WhatsApp",
     hero_badge:"⚡ Ingeniero Full-Stack · Arquitecto de Sistemas",
     hero_h1_line1:"Construyendo sistemas robustos", hero_h1_line2:"con ingeniería de alta fidelidad.",
@@ -70,6 +107,22 @@ const i18n = {
     cta_p:"Envíeme sus esquemas de base de datos o requisitos de APIs. Respuesta rápida.",
     cta_btn:"Iniciar Sesión de Build →", cta_note:"Respuesta en el día. Sin rodeos técnicos.",
     view_project:"Analizar Sistema →", view_app:"Explorar Aplicación →",
+    sk1_title: "Vibe Coding y IA",
+    sk1_desc: "Desarrollo en flujo con IAs: Lovable, Claude Code, Google Antigravity. Velocidad 3x superior al estándar tradicional.",
+    sk2_title: "Páginas de Destino y Sitios Web",
+    sk2_desc: "Páginas de destino de alta conversión, sitios web institucionales y portafolios para diferentes nichos — de principio a fin.",
+    sk3_title: "Aplicaciones Full Stack",
+    sk3_desc: "Aplicaciones completas con bases de datos, autenticación, tiempo real y procesos de seguridad implementados con IA.",
+    sk4_title: "Videos de UGC",
+    sk4_desc: "Creación de creativos de UGC (User Generated Content) — videos auténticos que venden y generan una conexión real con la audiencia.",
+    step1_title: "Briefing",
+    step1_desc: "Tú presentas la idea. Directo al grano, sin formularios de 10 páginas.",
+    step2_title: "Estructura",
+    step2_desc: "Decisión técnica y estratégica rápida. La pila tecnológica adecuada para tu caso.",
+    step3_title: "Construcción",
+    step3_desc: "Desarrollo con IA en flujo. Velocidad y calidad en el mismo paquete.",
+    step4_title: "Entrega",
+    step4_desc: "Proyecto en línea, probado y listo para generar resultados.",
   }
 };
 
@@ -90,6 +143,13 @@ function applyLang(lang) {
     btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
   });
   localStorage.setItem('portfolio_lang', lang);
+
+  // SEO Meta Translations
+  if (t.page_title) document.title = t.page_title;
+  if (t.page_desc) {
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', t.page_desc);
+  }
 }
 document.getElementById('langSwitcher').addEventListener('click', e => {
   const btn = e.target.closest('.lang-btn');
@@ -215,11 +275,25 @@ async function loadDynamicPortfolio() {
 
   // Render seções
   if (skills && skills.length > 0) {
-    skills.forEach((s,i) => { i18n.pt[`sk${i+1}_title`] = s.title; i18n.pt[`sk${i+1}_desc`] = s.description; });
+    skills.forEach((s,i) => { 
+      i18n.pt[`sk${i+1}_title`] = s.title; 
+      i18n.pt[`sk${i+1}_desc`] = s.description; 
+      if (!i18n.en[`sk${i+1}_title`]) i18n.en[`sk${i+1}_title`] = s.title;
+      if (!i18n.en[`sk${i+1}_desc`]) i18n.en[`sk${i+1}_desc`] = s.description;
+      if (!i18n.es[`sk${i+1}_title`]) i18n.es[`sk${i+1}_title`] = s.title;
+      if (!i18n.es[`sk${i+1}_desc`]) i18n.es[`sk${i+1}_desc`] = s.description;
+    });
     renderSkills(skills);
   }
   if (processSteps && processSteps.length > 0) {
-    processSteps.forEach((s,i) => { i18n.pt[`step${i+1}_title`] = s.title; i18n.pt[`step${i+1}_desc`] = s.description; });
+    processSteps.forEach((s,i) => { 
+      i18n.pt[`step${i+1}_title`] = s.title; 
+      i18n.pt[`step${i+1}_desc`] = s.description; 
+      if (!i18n.en[`step${i+1}_title`]) i18n.en[`step${i+1}_title`] = s.title;
+      if (!i18n.en[`step${i+1}_desc`]) i18n.en[`step${i+1}_desc`] = s.description;
+      if (!i18n.es[`step${i+1}_title`]) i18n.es[`step${i+1}_title`] = s.title;
+      if (!i18n.es[`step${i+1}_desc`]) i18n.es[`step${i+1}_desc`] = s.description;
+    });
     renderProcess(processSteps);
   }
   if (projects && projects.length > 0) renderProjects(projects);
