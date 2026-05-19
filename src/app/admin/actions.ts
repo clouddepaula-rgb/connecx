@@ -95,6 +95,33 @@ export async function deletePortfolioProject(id: number) {
   }
 }
 
+// ─── Connecx Main Page Projects ───
+export async function upsertConnecxProject(data: any) {
+  try {
+    const supabase = await createClient()
+    const { error } = await supabase.from('connecx_projects').upsert(data)
+    if (error) throw error
+    revalidatePath('/')
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
+export async function deleteConnecxProject(id: number) {
+  try {
+    const supabase = await createClient()
+    const { error } = await supabase.from('connecx_projects').delete().eq('id', id)
+    if (error) throw error
+    revalidatePath('/')
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (error: any) {
+    return { error: error.message }
+  }
+}
+
 export async function updatePortfolioConfig(data: any) {
   try {
     const supabase = await createClient()

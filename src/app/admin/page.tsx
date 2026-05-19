@@ -5,8 +5,9 @@ export default async function AdminPage() {
   const supabase = await createClient()
 
   // Busca TODOS os dados para o dashboard e formulários
-  const [leadsRes, projectsRes, cardsRes, stepsRes, diffsRes, configRes, portfolioConfigRes, portfolioSkillsRes, portfolioAppsRes, portfolioProcessRes] = await Promise.all([
+  const [leadsRes, connecxProjectsRes, projectsRes, cardsRes, stepsRes, diffsRes, configRes, portfolioConfigRes, portfolioSkillsRes, portfolioAppsRes, portfolioProcessRes] = await Promise.all([
     supabase.from('leads').select('*').order('created_at', { ascending: false }),
+    supabase.from('connecx_projects').select('*').order('position'),
     supabase.from('portfolio_projects').select('*').order('position'),
     supabase.from('target_cards').select('*').order('position'),
     supabase.from('process_steps').select('*').order('position'),
@@ -20,6 +21,7 @@ export default async function AdminPage() {
 
   const initialData = {
     leads: leadsRes.data || [],
+    connecxProjects: connecxProjectsRes.data || projectsRes.data || [], // fallback seguro se a tabela connecx_projects não existir
     projects: projectsRes.data || [],
     cards: cardsRes.data || [],
     steps: stepsRes.data || [],
