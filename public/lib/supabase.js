@@ -29,8 +29,8 @@ window.ConnecxDB = {
     return data || [];
   },
   async getPortfolioPrivado() {
-    const { data, error } = await _supabase.from('portfolio_projects').select('*').eq('active', true).order('position');
-    if (error) { console.error('[ConnecxDB] portfolio_projects:', error.message); return []; }
+    const { data, error } = await _supabase.from('connecx_projects').select('*').eq('active', true).order('position');
+    if (error) { console.error('[ConnecxDB] connecx_projects:', error.message); return []; }
     return data || [];
   },
   async getPortfolioApps() {

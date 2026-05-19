@@ -84,53 +84,74 @@ export default function Portfolio({ projects, config }: { projects: any[], confi
         </h2>
         <p className="text-text-muted text-[1.05rem] mb-12">Clique em um projeto para ver ao vivo dentro desta página.</p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col w-full">
+          {/* Projects Selectors Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 w-full">
             {projects.map((proj, i) => (
               <button
                 key={proj.id || i}
                 onClick={() => setActiveProject(i)}
                 className={cn(
-                  "flex items-center gap-4 p-4.5 bg-bg-card border border-white/5 rounded-radius-sm cursor-pointer transition-all text-left",
-                  activeProject === i ? "border-accent bg-accent/5 text-white" : "text-text-muted hover:border-white/10 hover:text-white"
+                  "flex items-center gap-3.5 p-4.5 bg-[#0e0e16]/80 border rounded-lg cursor-pointer transition-all duration-300 text-left backdrop-blur-sm",
+                  activeProject === i 
+                    ? "border-accent bg-accent/5 text-white shadow-[0_0_20px_rgba(255,107,53,0.15)]" 
+                    : "border-white/5 text-text-muted hover:border-white/10 hover:bg-white/[0.02] hover:text-white"
                 )}
               >
                 <span className={cn(
-                  "font-syne font-bold text-[1.1rem] text-accent",
-                  activeProject === i ? "opacity-100" : "opacity-50"
+                  "font-syne font-bold text-[1.4rem] tracking-tight leading-none select-none",
+                  activeProject === i ? "text-accent" : "text-white/15"
                 )}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <div className="flex flex-col gap-0.5">
-                  <strong className="text-[0.95rem] font-semibold">{proj.title}</strong>
-                  <small className="text-[0.75rem] opacity-60">{proj.category}</small>
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <strong className="text-[0.85rem] md:text-[0.9rem] font-bold tracking-tight text-white/90 line-clamp-1">
+                    {proj.title}
+                  </strong>
+                  <span className="text-[0.65rem] md:text-[0.7rem] font-medium tracking-wider text-text-muted uppercase line-clamp-1">
+                    {proj.category}
+                  </span>
                 </div>
               </button>
             ))}
           </div>
 
+          {/* Browser Mockup */}
           <div 
             className={clsx(
-              "reveal delay-200 rounded-radius overflow-hidden border border-white/5 bg-[#1e1e2e] shadow-[0_20px_80px_rgba(0,0,0,0.4)] animate-float",
+              "reveal delay-200 rounded-2xl overflow-hidden border border-white/5 bg-[#0d0d12] shadow-[0_30px_100px_rgba(0,0,0,0.6)] w-full mt-8",
               isRevealed && "revealed"
             )}
           >
-            <div className="flex items-center gap-4 p-3 bg-[#16161f] border-b border-white/5">
-              <div className="flex gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-              </div>
-              <div className="flex-1 bg-white/5 px-3.5 py-1.5 rounded-md text-[0.8rem] text-text-muted truncate">
+            {/* Browser Header */}
+            <div className="flex items-center justify-between gap-4 p-3.5 bg-[#08080c] border-b border-white/5">
+              {/* Left spacer for desktop alignment */}
+              <div className="w-[150px] hidden md:block" />
+              
+              {/* Centered URL Bar */}
+              <div className="flex-1 max-w-[600px] bg-black/40 px-4 py-1.5 rounded-lg text-[0.75rem] text-text-muted truncate text-center font-mono border border-white/5">
                 {currentProject.url_display || '...'}
+              </div>
+              
+              {/* Right Button */}
+              <div className="flex justify-end min-w-[150px]">
+                <a
+                  href={currentProject.url_display ? (currentProject.url_display.startsWith('http') ? currentProject.url_display : `https://${currentProject.url_display}`) : '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 text-[0.75rem] font-bold text-accent border border-accent/30 hover:border-accent hover:bg-accent/5 rounded-lg transition-all duration-300 whitespace-nowrap"
+                >
+                  Visitar ao vivo 
+                  <span className="text-[0.8rem]">↗</span>
+                </a>
               </div>
             </div>
             
-            {/* Aspect ratio changed for mobile to allow better visibility */}
+            {/* Iframe Wrapper */}
             <div className="relative w-full aspect-[4/5] md:aspect-video bg-[#0f0f13] overflow-hidden" ref={wrapperRef}>
               {isLoading && (
-                <div className="absolute inset-0 flex items-center justify-center bg-[#1e1e2e] z-10 transition-opacity duration-300">
-                  <div className="w-7.5 h-7.5 border-3 border-accent/20 border-t-accent rounded-full animate-spin-slow" />
+                <div className="absolute inset-0 flex items-center justify-center bg-[#0f0f13]/90 z-10 transition-opacity duration-300">
+                  <div className="w-8 h-8 border-3 border-accent/20 border-t-accent rounded-full animate-spin-slow" />
                 </div>
               )}
               
@@ -149,3 +170,4 @@ export default function Portfolio({ projects, config }: { projects: any[], confi
     </section>
   )
 }
+

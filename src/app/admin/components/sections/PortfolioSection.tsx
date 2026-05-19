@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { updateSiteConfig, deleteConnecxProject, upsertConnecxProject } from '../../actions'
+import { updateSiteConfig, deletePortfolioProject, upsertPortfolioProject } from '../../actions'
 
 export default function PortfolioSection({ config, projects, saving, setSaving }: any) {
   const [editingProject, setEditingProject] = useState<any>(null)
@@ -20,7 +20,7 @@ export default function PortfolioSection({ config, projects, saving, setSaving }
       position: editingProject?.position || projects.length + 1
     }
 
-    const result = await upsertConnecxProject(payload)
+    const result = await upsertPortfolioProject(payload)
     
     setSaving(false)
     if (result.error) {
@@ -119,7 +119,7 @@ export default function PortfolioSection({ config, projects, saving, setSaving }
                     onClick={async () => {
                       if(confirm(`Excluir "${project.title}"?`)) {
                         setSaving(true)
-                        await deleteConnecxProject(project.id)
+                        await deletePortfolioProject(project.id)
                         setSaving(false)
                         alert('✅ Removido!')
                       }

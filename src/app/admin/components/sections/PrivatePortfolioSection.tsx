@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { updatePortfolioConfig, deletePortfolioProject, upsertPortfolioProject, upsertPortfolioSkill, deletePortfolioSkill, upsertPortfolioApp, deletePortfolioApp, upsertPortfolioProcessStep, deletePortfolioProcessStep } from '../../actions'
+import { updatePortfolioConfig, deleteConnecxProject, upsertConnecxProject, upsertPortfolioSkill, deletePortfolioSkill, upsertPortfolioApp, deletePortfolioApp, upsertPortfolioProcessStep, deletePortfolioProcessStep } from '../../actions'
 
 const inputCls = "bg-[#1a1a1a] border border-[#1e1e1e] rounded-[6px] text-white p-2.5 outline-none focus:border-[#ff6b2b] w-full"
 const labelCls = "text-[0.8rem] font-semibold text-[#666] uppercase tracking-[0.04em]"
@@ -216,8 +216,8 @@ export default function PrivatePortfolioSection({ portfolioConfig, projects = []
         <CrudSection
           title="💼 Gerenciar Projetos"
           items={projects}
-          onUpsert={upsertPortfolioProject}
-          onDelete={deletePortfolioProject}
+          onUpsert={upsertConnecxProject}
+          onDelete={deleteConnecxProject}
           saving={saving} setSaving={setSaving}
           fields={[
             { name:'title', label:'Título', required:true },

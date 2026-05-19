@@ -47,12 +47,7 @@ export const ConnecxDB = {
   },
   async getPortfolioProjects() {
     checkConfig()
-    const { data, error } = await supabase.from('connecx_projects').select('*').eq('active', true).order('position')
-    if (error) {
-      console.warn('[ConnecxDB] Erro ao carregar connecx_projects, usando fallback de portfolio_projects:', error.message)
-      const { data: fallbackData } = await supabase.from('portfolio_projects').select('*').eq('active', true).order('position')
-      return fallbackData || []
-    }
+    const { data } = await supabase.from('portfolio_projects').select('*').eq('active', true).order('position')
     return data || []
   },
   async insertLead(lead: { name: string; phone: string; source: string }) {
