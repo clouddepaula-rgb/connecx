@@ -18,8 +18,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: '/portfolio',
-        destination: '/portfolio/index.html',
+        source: '/portfolpaul-polygon',
+        destination: '/portfolpaul-polygon/index.html',
       },
     ];
   },
