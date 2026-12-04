@@ -14,8 +14,10 @@ import ProcessSection from './sections/ProcessSection'
 import DiffSection from './sections/DiffSection'
 import CtaSection from './sections/CtaSection'
 import LeadsSection from './sections/LeadsSection'
+import VideoPortfolioSection from './sections/VideoPortfolioSection'
+import type { VideoAdminData } from '@/lib/video-portfolio'
 
-export default function AdminDashboard({ initialData }: { initialData: any }) {
+export default function AdminDashboard({ initialData, videoPortfolio }: { initialData: any; videoPortfolio: VideoAdminData }) {
   const [activeSection, setActiveSection] = useState('dashboard')
   const [saving, setSaving] = useState(false)
 
@@ -25,6 +27,7 @@ export default function AdminDashboard({ initialData }: { initialData: any }) {
     hero: 'Hero',
     'para-quem': 'Para Quem',
     portfolio: 'Portfólio',
+    videos: 'Edição de Vídeos',
     'portfolio-privado': 'Portfólio Privado',
     processo: 'Processo',
     diferenciais: 'Diferenciais',
@@ -37,7 +40,7 @@ export default function AdminDashboard({ initialData }: { initialData: any }) {
       <Sidebar activeSection={activeSection} onSectionChange={setActiveSection} />
       
       <main className="flex flex-col min-h-screen overflow-hidden">
-        <Topbar title={titles[activeSection] || activeSection} />
+        <Topbar title={titles[activeSection] || activeSection} sections={titles} activeSection={activeSection} onSectionChange={setActiveSection} />
         
         <div className="p-8 max-md:p-5 flex-1 overflow-y-auto">
           {activeSection === 'dashboard' && (
@@ -94,6 +97,7 @@ export default function AdminDashboard({ initialData }: { initialData: any }) {
           {activeSection === 'hero' && <HeroSection config={initialData.config} saving={saving} setSaving={setSaving} />}
           {activeSection === 'para-quem' && <TargetSection config={initialData.config} cards={initialData.cards} saving={saving} setSaving={setSaving} />}
           {activeSection === 'portfolio' && <PortfolioSection config={initialData.config} projects={initialData.projects} saving={saving} setSaving={setSaving} />}
+          {activeSection === 'videos' && <VideoPortfolioSection data={videoPortfolio} />}
           {activeSection === 'portfolio-privado' && <PrivatePortfolioSection portfolioConfig={initialData.portfolioConfig} projects={initialData.connecxProjects} portfolioSkills={initialData.portfolioSkills} portfolioApps={initialData.portfolioApps} portfolioProcess={initialData.portfolioProcess} saving={saving} setSaving={setSaving} />}
           {activeSection === 'processo' && <ProcessSection config={initialData.config} steps={initialData.steps} saving={saving} setSaving={setSaving} />}
           {activeSection === 'diferenciais' && <DiffSection config={initialData.config} diffs={initialData.diffs} saving={saving} setSaving={setSaving} />}

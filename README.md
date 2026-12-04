@@ -35,3 +35,7 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 "# connecx" 
+
+## Portfólio de vídeos
+
+A página pública fica em `/edicao-de-videos`. Veja como aplicar a migração e cadastrar os seus trabalhos no [guia do portfólio](supabase/portfolio-de-videos.md).
