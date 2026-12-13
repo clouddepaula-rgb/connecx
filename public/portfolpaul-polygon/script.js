@@ -6,7 +6,6 @@
 // ─── TRANSLATIONS FOCADAS EM EMPRESAS E RECRUTADORES ────────
 const i18n = {
   pt: {
-    page_title: "Gabriel de Paula — Engenheiro Full-Stack Sênior e Arquiteto de Sistemas",
     page_desc: "Arquitetura de ecossistemas, bancos de dados seguros, interfaces fluidas e desenvolvimento acelerado com inteligência artificial.",
     nav_tag:"Painel de Engenharia", nav_cta:"Falar no WhatsApp",
     hero_badge:"⚡ Engenheiro Full-Stack · Arquiteto de Sistemas",
@@ -17,10 +16,10 @@ const i18n = {
     stat2_num:"PostgreSQL", stat2_label:"Backends Seguros & RLS",
     stat3_num:"3x", stat3_label:"Velocidade via Vibe Coding",
     footer_copy:"© 2026 Gabriel de Paula · System Architect", code_status:"Sistema Ativo & Seguro",
-    skills_label:"Ecosystem & Stack", skills_h2:"Tecnologia orientada a resultados e segurança.",
+    skills_label:"Ecossistema e tecnologias", skills_h2:"Tecnologia orientada a resultados e segurança.",
     skills_p:"Cada ferramenta é selecionada de forma estratégica para maximizar escalabilidade, segurança de dados e tempo de carregamento real.",
     ai_bar_label:"Aceleradores de IA:",
-    proj_label:"Showcase", proj_h2:"Aplicações Desenvolvidas", proj_sub:"Explore os sistemas interativos diretamente em nosso simulador de console web.",
+    proj_label:"Projetos", proj_h2:"Aplicações Desenvolvidas", proj_sub:"Explore os sistemas interativos diretamente em nosso simulador de console web.",
     visit_live:"Visitar ao vivo ↗",
     apps_label:"Aplicações", apps_h2:"Sistemas Full-Stack em Produção", apps_sub:"SaaS robustos, dashboards de monitoramento e arquiteturas prontas de mercado.",
     process_label:"Metodologia", process_h2:"Engenharia ágil e pragmática.",
@@ -46,7 +45,6 @@ const i18n = {
     step4_desc: "Projeto no ar, testado e pronto para gerar resultado.",
   },
   en: {
-    page_title: "Gabriel de Paula — Senior Full-Stack Engineer & System Architect",
     page_desc: "Ecosystem architecture, secure databases, high-fidelity UI/UX, and AI-accelerated vibe coding. Engineering scalable full-stack applications.",
     nav_tag:"Engineering Console", nav_cta:"Chat on WhatsApp",
     hero_badge:"⚡ Full-Stack Engineer · System Architect",
@@ -86,7 +84,6 @@ const i18n = {
     step4_desc: "Project live, fully tested, and ready to drive results.",
   },
   es: {
-    page_title: "Gabriel de Paula — Ingeniero Full-Stack Senior y Arquitecto de Sistemas",
     page_desc: "Arquitectura de ecosistemas, bases de datos seguras, interfaces fluidas y desarrollo acelerado con inteligencia artificial.",
     nav_tag:"Consola de Ingeniería", nav_cta:"Hablar en WhatsApp",
     hero_badge:"⚡ Ingeniero Full-Stack · Arquitecto de Sistemas",
@@ -97,10 +94,10 @@ const i18n = {
     stat2_num:"PostgreSQL", stat2_label:"Backends Seguros y RLS",
     stat3_num:"3x", stat3_label:"Velocidad con Vibe Coding",
     footer_copy:"© 2026 Gabriel de Paula · System Architect", code_status:"Sistema Activo y Seguro",
-    skills_label:"Ecosystem & Stack", skills_h2:"Tecnología orientada a resultados y seguridad.",
+    skills_label:"Ecosistema y tecnologías", skills_h2:"Tecnología orientada a resultados y seguridad.",
     skills_p:"Cada herramienta es seleccionada estratégicamente para maximizar la velocidad de ejecución y la seguridad de datos.",
     ai_bar_label:"Aceleradores de IA:",
-    proj_label:"Showcase", proj_h2:"Aplicaciones Desarrolladas", proj_sub:"Explore los sistemas interactivos directamente en nuestro simulador de consola web.",
+    proj_label:"Proyectos", proj_h2:"Aplicaciones Desarrolladas", proj_sub:"Explore los sistemas interactivos directamente en nuestro simulador de consola web.",
     visit_live:"Visitar en vivo ↗",
     apps_label:"Aplicaciones", apps_h2:"Sistemas Full-Stack en Producción", apps_sub:"Plataformas SaaS robustas, paneles de telemetría y arquitecturas listas de mercado.",
     process_label:"Metodología", process_h2:"Ingeniería ágil y pragmática.",
@@ -127,26 +124,77 @@ const i18n = {
   }
 };
 
+// Traduções dos itens publicados, identificados pelo endereço do projeto no CMS.
+const portfolioTranslations = {
+  'pastabeach.vercel.app': {
+    en: { title: 'Italian Restaurant', category: 'Restaurant' },
+    es: { title: 'Restaurante italiano', category: 'Restaurante' },
+  },
+  'monitorport.vercel.app': {
+    en: {
+      title: 'USDT–BRL Exchange Monitor',
+      description: `I developed the USDT Monitor web app to compare arbitrage routes and track stablecoin depegging. The dashboard compares Binance, KuCoin, Bybit, and Bitget, estimates returns across exchanges, and simulates USDT-to-BRZ and USDT-to-BRLA conversions on Polygon via ParaSwap and KyberSwap. Calculations account for order book liquidity and configured fees.
+
+The original app integrates market data via REST and WebSocket, uses Supabase Auth and PostgreSQL for authentication and data storage, provides an admin dashboard, and sends Telegram alerts. I designed the project end to end and built it with AI assistance. For the portfolio, I adapted both dashboards into a public demo with simulated data, ready for deployment to Vercel via GitHub.`,
+    },
+    es: {
+      title: 'Monitor USDT–BRL de exchanges',
+      description: `Desarrollé el Monitor USDT como una aplicación web para comparar rutas de arbitraje y seguir las desviaciones de paridad de las stablecoins. El panel compara Binance, KuCoin, Bybit y Bitget, estima el resultado de las rutas entre plataformas y simula conversiones de USDT a BRZ y BRLA en la red Polygon mediante ParaSwap y KyberSwap. Los cálculos tienen en cuenta la liquidez del libro de órdenes y las comisiones configuradas.
+
+La aplicación original integra datos de mercado mediante REST y WebSocket, usa Supabase Auth y PostgreSQL para la autenticación y el almacenamiento de datos, ofrece un panel de administración y envía alertas por Telegram. Diseñé el proyecto de principio a fin y lo desarrollé con ayuda de IA. Para el portafolio, adapté ambos paneles a una demo pública con datos simulados, lista para desplegar en Vercel desde GitHub.`,
+    },
+  },
+  'portoportifolio.vercel.app': {
+    en: {
+      title: 'Sales Management',
+      description: `I developed Porto Importações to track an import operation from shipment planning through sales results. The app organizes products, purchases, inventory by lot, sales channels, fees, and losses. It also calculates shipping costs from the US to Paraguay and compares margins for Mercado Livre's Classic and Premium listing tiers.
+
+The original version uses Next.js, TypeScript, Supabase Auth, and PostgreSQL. The Mercado Livre Brazil integration uses an app configured in DevCenter and OAuth 2.0 with PKCE to look up categories, listings, fees, and shipping costs. I designed the project end to end and built it with AI assistance. The portfolio demo is ready for deployment to Vercel via GitHub.`,
+    },
+    es: {
+      title: 'Gestión de ventas',
+      description: `Desarrollé Porto Importações para seguir una operación de importación desde la planificación del envío hasta el resultado de la venta. La aplicación organiza productos, compras, inventario por lote, canales de venta, comisiones y pérdidas. También calcula los costos de envío de Estados Unidos a Paraguay y compara los márgenes de las modalidades Clásica y Premium de Mercado Libre.
+
+La versión original usa Next.js, TypeScript, Supabase Auth y PostgreSQL. La integración con Mercado Livre Brasil usa una aplicación configurada en DevCenter y autorización OAuth 2.0 con PKCE para consultar categorías, publicaciones, tarifas y costos de envío. Diseñé el proyecto de principio a fin y lo desarrollé con ayuda de IA. La demo del portafolio está lista para desplegar en Vercel desde GitHub.`,
+    },
+  },
+};
+
+function registerPortfolioText(prefix, item, fields) {
+  const url = (item.url_display || item.url_href || '').trim()
+    .replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const translations = portfolioTranslations[url];
+  Object.entries(i18n).forEach(([lang, dictionary]) => {
+    Object.entries(fields).forEach(([field, value]) => {
+      dictionary[`${prefix}_${field}`] = translations?.[lang]?.[field] ?? value ?? '';
+    });
+  });
+}
+
 // ─── LANGUAGE SWITCHER ────────────────────────────────────
 let currentLang = 'pt';
 function applyLang(lang) {
+  if (!Object.hasOwn(i18n, lang)) lang = 'pt';
   currentLang = lang;
   const t = i18n[lang];
-  document.documentElement.setAttribute('data-lang', lang);
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) {
-      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = t[key];
-      else el.innerHTML = t[key].replace(/\n/g, '<br>');
-    }
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+  document.documentElement.dataset.lang = lang;
+  document.querySelectorAll('[data-i18n], [data-i18n-text]').forEach(el => {
+    const { i18n: markupKey, i18nText: textKey } = el.dataset;
+    const value = t[textKey ?? markupKey];
+    if (value === undefined) return;
+    if (textKey) el.textContent = value;
+    else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = value;
+    else el.innerHTML = value.replace(/\n/g, '<br>');
   });
   document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    const selected = btn.dataset.lang === lang;
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-pressed', String(selected));
   });
   localStorage.setItem('portfolio_lang', lang);
 
   // SEO Meta Translations
-  if (t.page_title) document.title = t.page_title;
   if (t.page_desc) {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', t.page_desc);
@@ -351,15 +399,21 @@ function renderProjects(projects) {
   const tabsContainer = document.getElementById('projectTabs');
   if (!tabsContainer) return;
   window.portfolioProjects = projects;
-  tabsContainer.innerHTML = projects.map((p,i) => `
-    <button class="project-tab ${i===0?'active':''}" data-project="${i}">
-      <span class="tab-num">${(i+1).toString().padStart(2,'0')}</span>
-      <span class="tab-info">
-        <strong>${p.title}</strong>
-        <small>${p.subtitle||p.category||''}</small>
-      </span>
-    </button>
-  `).join('');
+  tabsContainer.innerHTML = projects.map((project, index) => {
+    const key = `project_${index}`;
+    registerPortfolioText(key, project, {
+      title: project.title,
+      category: project.subtitle || project.category,
+    });
+    return `
+      <button class="project-tab ${index === 0 ? 'active' : ''}" data-project="${index}">
+        <span class="tab-num">${String(index + 1).padStart(2, '0')}</span>
+        <span class="tab-info">
+          <strong data-i18n-text="${key}_title"></strong>
+          <small data-i18n-text="${key}_category"></small>
+        </span>
+      </button>`;
+  }).join('');
   setupProjectTabs(projects);
   if (projects.length > 0) loadProjectIframe(projects[0]);
 }
@@ -417,6 +471,12 @@ function renderApps(apps) {
   const grid = document.getElementById('appsGrid');
   if (!grid) return;
   grid.innerHTML = apps.map((app,i) => {
+    const key = `app_${i}`;
+    registerPortfolioText(key, app, {
+      title: app.title,
+      category: app.category,
+      description: app.description,
+    });
     const url = app.url_href || app.url_display || '';
     const displayUrl = app.url_display || url.replace(/^https?:\/\//, '') || '';
     const techPills = (app.tech_stack || '').split(',').filter(t=>t.trim()).map(t => `<span>${t.trim()}</span>`).join('');
@@ -425,15 +485,15 @@ function renderApps(apps) {
       <div class="app-card-header">
         <div class="app-icon">${app.icon || '🚀'}</div>
         <div>
-          <h3>${app.title}</h3>
-          <span class="app-category">${app.category || ''}</span>
+          <h3 data-i18n-text="${key}_title"></h3>
+          <span class="app-category" data-i18n-text="${key}_category"></span>
         </div>
       </div>
-      <p class="app-desc">${app.description || ''}</p>
+      <p class="app-desc" data-i18n-text="${key}_description"></p>
       ${techPills ? `<div class="app-tech">${techPills}</div>` : ''}
       <div class="app-footer">
         <span class="app-url">${displayUrl}</span>
-        ${url ? `<a href="${url.startsWith('http')?url:'https://'+url}" target="_blank" rel="noopener" class="app-link">${i18n[currentLang].view_app || 'Ver →'}</a>` : ''}
+        ${url ? `<a href="${url.startsWith('http')?url:'https://'+url}" target="_blank" rel="noopener" class="app-link" data-i18n-text="view_app"></a>` : ''}
       </div>
     </div>`;
   }).join('');
