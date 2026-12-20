@@ -45,7 +45,7 @@ footer{color:#cbc8c1}.signature{color:var(--ice)}
 @media(max-width:900px){nav.open{background:#161616}.hero{height:auto;display:flex;flex-direction:column;padding:0 0 84px;min-height:0}.wordmark{width:92%}.instrument{width:min(85vw,610px);position:relative;inset:auto;transform:none;margin:-7vw auto -5vw}.pitch,.bio{position:static;width:92%;max-width:none;text-align:center}.pitch small{font-size:10px}h1{font-size:9.6vw;margin:13px 0 0}h1 br{display:none}h1 span:before{content:' '}.bio p{margin:14px auto}.actions{justify-content:center;gap:22px;margin-top:16px}.rail{justify-content:center}.rail .micro{display:none}.block{padding-block:64px}#process{display:block}#process h2{max-width:100%}.skill{padding:24px}.skill svg{height:55px}}
 @media(max-width:700px){.brand{font-size:18px}.brand svg{width:27px}header{height:66px}header,section,footer{padding-inline:5vw}.hero{padding-top:7px}.instrument{width:min(99vw,480px);margin:-7vw 0 -4vw}.wordmark{width:90%}.pitch,.bio{width:90%}.bio p{font-size:16px;max-width:355px}h1{font-size:12vw}.actions .btn{padding:14px 19px}.rail{bottom:17px}.modes button{padding:9px 10px}.block{padding-block:55px}h2{font-size:11vw;margin:24px 0 30px}#work .screen{min-height:250px}#work .pasta{min-height:225px}.skill h3{margin-top:38px}#work article p{margin:14px 0}#process details{padding:21px 0}footer{font-size:12px}#contact h2{margin:28px auto}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){article,.skill,#steps details{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 32%}@keyframes lift{from{translate:0 28px}to{translate:0}}}}
-#wing{position:absolute;inset:0;pointer-events:none;z-index:2}
+#wing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .scene{position:relative;background:#090909}
 @media(prefers-reduced-motion:no-preference){
 .track:after{content:"";display:block;height:125svh}
@@ -163,7 +163,7 @@ function measure(){
  const box=scene.getBoundingClientRect(),obj=c.canvas.getBoundingClientRect()
  sw=box.width;sh=box.height;size=obj.width;left=obj.left-box.left;topY=obj.top-box.top
  const scale=Math.min(devicePixelRatio,1.25,1440/sw)
- wing.width=sw*scale;wing.height=sh*scale;g.setTransform(scale,0,0,scale,0,0)
+ wing.width=Math.round(sw*scale);wing.height=Math.round(sh*scale);g.setTransform(wing.width/sw,0,0,wing.height/sh,0,0)
  const offset=Math.min(0,innerHeight-sh)
  scene.style.top=offset+'px'
  start=track.getBoundingClientRect().top+scrollY-offset
