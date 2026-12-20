@@ -1,0 +1,523 @@
+.cx {
+  background: #090909;
+  color: #f6f2e9;
+  font:
+    16px/1.4 Arial,
+    sans-serif;
+  --hot: #ff6927;
+  overflow: clip;
+  letter-spacing: -0.025em;
+}
+.cx * {
+  box-sizing: border-box;
+}
+.cx :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.cx :is(a, button, summary) {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.32s;
+}
+.cx button {
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 0;
+}
+.cx header,
+.cx .between,
+.cx .siteRow,
+.cxCard > span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cx header {
+  padding: 12px 4vw;
+  font-size: 14px;
+  position: relative;
+  z-index: 3;
+}
+.cx .symbol {
+  font-size: 36px;
+  color: var(--hot);
+}
+.cx nav {
+  display: flex;
+  gap: 36px;
+}
+.cx .pill {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 40px;
+  color: #090909;
+  background: #f6f2e9;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cx .orange {
+  background: var(--hot);
+}
+.cx .pill:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  box-shadow: 0 6px 35px #ff73295c;
+}
+.cx nav a:hover,
+.cx .siteRow:hover,
+.cx summary:hover {
+  color: var(--hot);
+}
+.cx .toggle {
+  display: none;
+}
+.cx .opening {
+  position: relative;
+  height: max(50vw, calc(100svh - 76px));
+  max-height: 72vw;
+  background: radial-gradient(
+    ellipse 38% 56% at 50% 59%,
+    #65200970,
+    transparent
+  );
+}
+.cx .word {
+  font-size: 18.1vw;
+  font-weight: 700;
+  letter-spacing: -0.093em;
+  line-height: 0.83;
+  text-align: center;
+  padding-right: 1.4vw;
+  transform: scaleX(1.08);
+  transform-origin: center;
+}
+.cx .word span {
+  color: var(--hot);
+}
+.cx canvas {
+  width: 100%;
+  pointer-events: none;
+}
+.cx .opening canvas {
+  position: absolute;
+  width: min(62vw, 91vh);
+  top: 51%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: appear 1s ease-out;
+}
+.cx .pitch,
+.cx .intro {
+  position: absolute;
+  bottom: 7%;
+  left: 4vw;
+}
+.cx .intro {
+  left: auto;
+  right: 4vw;
+  width: 20vw;
+  max-width: 300px;
+}
+.cx h1,
+.cx h2,
+.cx h3 {
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+.cx h1 {
+  font-size: 4.35vw;
+  margin-top: 20px;
+}
+.cx em {
+  color: var(--hot);
+  font-style: normal;
+}
+.cx small,
+.cx footer {
+  font: 12px/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cx p {
+  color: #bdbab6;
+  max-width: 410px;
+  margin: 18px 0 24px;
+  font-size: clamp(16px, 1.35vw, 24px);
+}
+.cx .block,
+.cx footer {
+  padding: 7vw 4vw;
+  border-top: 1px solid #ffffff29;
+}
+.cx h2 {
+  font-size: 8vw;
+  margin: 32px 0 5vw;
+}
+.cx h3 {
+  font-size: clamp(30px, 3.6vw, 66px);
+}
+.cx .duo,
+.cx .gallery,
+.cx .contact,
+.cx .steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.cx article {
+  padding: 3vw;
+  border-radius: 24px;
+  background: #19191b;
+  transition: 0.5s;
+}
+.cx article strong {
+  display: block;
+  font-size: 60px;
+  color: var(--hot);
+  margin-bottom: 4vw;
+}
+.cx article:hover {
+  background: #292322;
+  transform: translateY(-5px);
+}
+.cx article a {
+  border-bottom: 1px solid;
+}
+.cx .light {
+  background: #f1eee7;
+  color: #111;
+}
+.cx .light p {
+  color: #444;
+}
+.cx .light button[aria-pressed] {
+  padding: 10px 18px;
+  border: 1px solid #bbb;
+  border-radius: 24px;
+  margin-right: 5px;
+  font-size: 14px;
+}
+.cx .light button[aria-pressed="true"] {
+  background: black;
+  color: white;
+}
+.cx .gallery {
+  gap: 38px 22px;
+  margin-bottom: 40px;
+}
+.cx .cxCard {
+  text-align: left;
+  min-width: 0;
+}
+.cx .cxPhoto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.32;
+  background: center/cover #222;
+  color: white;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cx .cxPhoto:before,
+.cx .cxPhoto:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  z-index: -1;
+  transition: 0.85s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.cx .cxPhoto:after {
+  background: radial-gradient(
+    340px at var(--x) var(--y),
+    #ffffff45,
+    transparent
+  );
+  opacity: 0;
+}
+.cxCard:hover .cxPhoto:before {
+  transform: scale(1.08);
+}
+.cxCard:hover .cxPhoto:after {
+  opacity: 1;
+}
+.cx .film {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #201d1b;
+}
+.cx .cxPhoto i {
+  font: italic 5vw Georgia;
+  letter-spacing: -0.05em;
+}
+.cx .cxPhoto b {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  background: white;
+  color: black;
+  padding: 14px;
+  border-radius: 50%;
+  width: 50px;
+  text-align: center;
+}
+.cxCard > span:last-child {
+  font-size: 22px;
+  letter-spacing: -0.045em;
+  margin-top: 12px;
+}
+.cx .siteRow,
+.cx summary {
+  border-bottom: 1px solid #8886;
+  padding: 20px 0;
+  font-size: clamp(19px, 2vw, 40px);
+  letter-spacing: -0.05em;
+}
+.cx summary {
+  list-style: none;
+}
+.cx summary:after {
+  content: "+";
+  float: right;
+}
+.cx details[open] summary:after {
+  content: "−";
+}
+.cx .steps {
+  position: relative;
+  gap: 2px;
+  margin: 60px 0;
+  background: linear-gradient(100deg, #222, #ff7625, #222);
+}
+.cx .steps article {
+  border-radius: 0;
+  background: #101010;
+}
+.cx .steps h3 {
+  margin-top: 38px;
+}
+.cx .steps small {
+  color: var(--hot);
+}
+.cx .contact {
+  align-items: center;
+  gap: 6vw;
+}
+.cx .contact canvas {
+  max-width: 380px;
+  margin: -4vw auto 0;
+}
+.cx :is(select, textarea, input) {
+  display: block;
+  width: 100%;
+  color: white;
+  background: #171717;
+  padding: 17px;
+  font: inherit;
+  border-radius: 14px;
+  border: 1px solid #444;
+  margin: 10px 0 22px;
+}
+.cx .contact details {
+  margin-top: 26px;
+}
+.cx .contact summary {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+.cx footer {
+  padding: 28px 4vw;
+  flex-wrap: wrap;
+}
+.cx dialog {
+  background: #111;
+  color: white;
+  margin: auto;
+  padding: 18px;
+  border-radius: 16px;
+}
+.cx dialog::backdrop {
+  background: #000c;
+}
+.cx :is(video, iframe) {
+  display: block;
+  width: min(84vw, 850px);
+  height: 66vh;
+  margin: 15px auto;
+  border: none;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cx :is(h2, .cxCard, .steps article) {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    @keyframes enter {
+      from {
+        opacity: 0.2;
+        translate: 0 40px;
+      }
+      to {
+        opacity: 1;
+        translate: 0;
+      }
+    }
+  }
+}
+@media (max-width: 760px) {
+  .cx header {
+    gap: 18px;
+  }
+  .cx header .pill {
+    margin-left: auto;
+    padding: 11px 16px;
+  }
+  .cx .toggle {
+    display: block;
+  }
+  .cx nav {
+    display: none;
+  }
+  .cx nav.opened {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #141414;
+    padding: 28px;
+    gap: 20px;
+  }
+  .cx .opening {
+    height: auto;
+    max-height: none;
+    padding: 12px 0 40px;
+  }
+  .cx .opening canvas {
+    width: 96vw;
+    position: relative;
+    transform: none;
+    inset: auto;
+    margin: -5vw auto -6vw;
+  }
+  .cx .pitch,
+  .cx .intro {
+    position: relative;
+    inset: auto;
+    margin: 0 5vw;
+    width: auto;
+  }
+  .cx h1 {
+    font-size: 12vw;
+    margin-top: 12px;
+  }
+  .cx h2 {
+    font-size: 12vw;
+    margin: 24px 0 32px;
+  }
+  .cx .block {
+    padding: 60px 5vw;
+  }
+  .cx .duo,
+  .cx .gallery,
+  .cx .contact,
+  .cx .steps {
+    grid-template-columns: 1fr;
+  }
+  .cx .between {
+    flex-wrap: wrap;
+  }
+  .cx .gallery {
+    margin-top: 25px;
+  }
+  .cx article {
+    padding: 26px;
+  }
+  .cx .cxPhoto i {
+    font-size: 10vw;
+  }
+  .cx small {
+    font-size: 10px;
+  }
+  .cxCard > span:last-child {
+    font-size: 18px;
+  }
+  .cx .contact canvas {
+    width: 52vw;
+  }
+  .cx .intro p {
+    margin: 16px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.cx) {
+    scroll-behavior: auto;
+  }
+  .cx * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.cx .duo svg {
+  width: 100%;
+  height: clamp(80px, 10vw, 180px);
+  margin-bottom: 40px;
+  transition: transform 0.7s;
+}
+.cx article:hover svg {
+  transform: scale(1.06);
+}
+.cx .steps {
+  background-size: 200% 100%;
+}
+.cx .steps article {
+  position: relative;
+}
+.cx .steps article:before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hot);
+  box-shadow: 0 0 14px #ff7529;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cx .steps {
+      animation: thread linear both;
+      animation-timeline: view();
+    }
+    @keyframes thread {
+      from {
+        background-position: 100% 0;
+      }
+      to {
+        background-position: 0 0;
+      }
+    }
+  }
+}
+@media (max-width: 760px) {
+  .cx .opening canvas {
+    margin: -6vw auto 0;
+  }
+}

@@ -1,79 +1,73 @@
-import { Metadata } from 'next'
-import dynamic from 'next/dynamic'
-import { ConnecxDB } from '@/lib/supabase'
-import Navbar from '@/components/Navbar'
-import Hero from '@/components/Hero'
-import TargetCards from '@/components/TargetCards'
-import Process from '@/components/Process'
-import Differentials from '@/components/Differentials'
-import Footer from '@/components/Footer'
-import Schema from '@/components/Schema'
-
-// Dynamic imports for heavy components
-const Portfolio = dynamic(() => import('@/components/Portfolio'), {
-  loading: () => <div className="h-[600px] bg-bg-primary animate-pulse rounded-radius mx-6" />,
-})
-
-const CtaFinal = dynamic(() => import('@/components/CtaFinal'))
+import type { Metadata } from "next";
+import Studio from "@/components/Studio";
+import Schema from "@/components/Schema";
+import { ConnecxDB, supabase } from "@/lib/supabase";
+import { getPublishedVideos } from "@/lib/video-portfolio.server";
+import { saveLead } from "./lead";
+import "./studio.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const config = await ConnecxDB.getSiteConfig()
-  
+  const config = supabase ? await ConnecxDB.getSiteConfig() : null;
+
   return {
     title: config?.meta_title || "Connecx — Sites Premium para Seu Negócio",
-    description: config?.meta_description || "Sites sob medida para restaurantes, micro e grandes empresas.",
-    metadataBase: new URL('https://connecx.com.br'),
+    description:
+      config?.meta_description ||
+      "Sites sob medida para restaurantes, micro e grandes empresas.",
+    metadataBase: new URL("https://connecx.com.br"),
     alternates: {
-      canonical: '/',
+      canonical: "/",
     },
     openGraph: {
       title: config?.meta_title || "Connecx — Sites Premium para Seu Negócio",
-      description: config?.meta_description || "Sites sob medida para restaurantes, micro e grandes empresas.",
+      description:
+        config?.meta_description ||
+        "Sites sob medida para restaurantes, micro e grandes empresas.",
       images: [
         {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-        }
+        },
       ],
-      type: 'website',
-      locale: 'pt_BR',
+      type: "website",
+      locale: "pt_BR",
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: config?.meta_title,
       description: config?.meta_description,
-      images: ['/og-image.png'],
-    }
-  }
+      images: ["/og-image.png"],
+    },
+  };
 }
 
-export const revalidate = 0 // Disable cache to show live admin updates
+export const revalidate = 0; // Disable cache to show live admin updates
 
 export default async function Home() {
-  const [config, targetCards, processSteps, differentials, projects] = await Promise.all([
-    ConnecxDB.getSiteConfig(),
-    ConnecxDB.getTargetCards(),
-    ConnecxDB.getProcessSteps(),
-    ConnecxDB.getDifferentials(),
-    ConnecxDB.getPortfolioProjects(),
-  ])
-
-  const siteConfig = config || {}
+  if (!supabase) return <Studio sites={[]} phone="" steps={[]} videos={[]} />;
+  const [config, targetCards, processSteps, differentials, projects, videos] =
+    await Promise.all([
+      ConnecxDB.getSiteConfig(),
+      ConnecxDB.getTargetCards(),
+      ConnecxDB.getProcessSteps(),
+      ConnecxDB.getDifferentials(),
+      ConnecxDB.getPortfolioProjects(),
+      getPublishedVideos(),
+    ]);
 
   return (
     <>
       <Schema />
-      <main className="min-h-screen">
-        <Navbar config={siteConfig} />
-        <Hero config={siteConfig} />
-        <TargetCards cards={targetCards} config={siteConfig} />
-        <Portfolio projects={projects} config={siteConfig} />
-        <Process steps={processSteps} config={siteConfig} />
-        <Differentials diffs={differentials} config={siteConfig} />
-        <CtaFinal config={siteConfig} />
-        <Footer config={siteConfig} />
-      </main>
+      <Studio
+        sites={projects}
+        videos={videos ?? []}
+        phone={String(config?.whatsapp_number ?? "").replace(/\D/g, "")}
+        steps={processSteps}
+        audiences={targetCards}
+        benefits={differentials}
+        save={saveLead}
+      />
     </>
-  )
+  );
 }
