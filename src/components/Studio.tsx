@@ -1,7 +1,70 @@
 "use client";
-import { useState, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useState, useRef } from "react";
 import { getVideoSource, type PortfolioVideo } from "../lib/video-portfolio";
 import Orbit from "./Orbit";
+function ServiceMark() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let pointer = 0;
+    function update() {
+      frame = 0;
+      if (!el) return;
+      const box = el.getBoundingClientRect();
+      const distance = Math.abs((box.top + box.height / 2) / window.innerHeight - 0.5);
+      const t = reduce.matches ? 0 : Math.min(1, Math.max(0, (distance - 0.095) / 0.365));
+      const tilt = t * t * (3 - 2 * t);
+      el.style.transform = `rotateX(${-75 * tilt}deg) rotateY(${reduce.matches ? 0 : pointer}deg) rotateZ(${12 * tilt}deg)`;
+    }
+    function queue() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function move(event: PointerEvent) {
+      if (event.pointerType !== "mouse") return;
+      pointer = (event.clientX / window.innerWidth - 0.75) * 36;
+      queue();
+    }
+    function reset() { pointer = 0; queue(); }
+    update();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    reduce.addEventListener("change", queue);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", reset);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      reduce.removeEventListener("change", queue);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", reset);
+    };
+  }, []);
+  return (
+    <span ref={ref} className="serviceMark" aria-hidden="true">
+      {Array.from({length: 25}, (_, i) => (
+        <span key={i} style={{
+          transform: `translateZ(${(i-12)*0.09}em)`,
+          background: i === 24 ? "#f6f2e9" : i < 4 ? "#b23d09" : "var(--hot)"
+        }} />
+      ))}
+      <style>{`
+        .cx .serviceTitle { display:flex; align-items:center; justify-content:space-between; }
+        .cx .serviceMark { position:relative; display:block; font-size:1vw; width:17em; aspect-ratio:584/679; margin:0 11vw 4vw 0; transform-style:preserve-3d; }
+        .cx .serviceMark > span { position:absolute; inset:0; pointer-events:none; -webkit-mask:url(/logo.png) center/contain no-repeat; mask:url(/logo.png) center/contain no-repeat; }
+        @media(max-width:760px) {
+          .cx .serviceTitle { flex-direction:column; align-items:flex-start; }
+          .cx .serviceMark { font-size:2vw; margin:0 auto 10vw; }
+        }
+      `}</style>
+    </span>
+  );
+}
+
 type Entry = { title: string; description: string };
 type Site = { title: string; category: string; url_display: string };
 type Props = {
@@ -155,13 +218,7 @@ export default function Studio({
     <main className="cx" id="inicio">
       <header>
         <a href="#inicio" aria-label="Connecx início" className="symbol">
-          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-            <path
-              d="M20 1V39M1 20H39M6 6L34 34M6 34L34 6"
-              stroke="currentColor"
-              strokeWidth="5"
-            />
-          </svg>
+          <Image src="/logo.png" unoptimized alt="" width={31} height={36} style={{filter:"invert(1)"}} />
         </a>
         <nav className={menu ? "opened" : ""} onClick={() => setMenu(false)}>
           <a href="#servicos">Serviços</a>
@@ -202,11 +259,14 @@ export default function Studio({
       </section>
       <section id="servicos" className="block">
         <small>01 / Serviços</small>
+        <div className="serviceTitle">
         <h2>
           Uma marca.
           <br />
           <em>Dois formatos.</em>
         </h2>
+        <ServiceMark />
+        </div>
         <div className="duo">
           {services.slice(0, 2).map((s, i) => (
             <article key={s}>
