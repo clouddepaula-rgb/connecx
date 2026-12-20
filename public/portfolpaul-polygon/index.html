@@ -58,7 +58,7 @@ footer{color:#cbc8c1}.signature{color:var(--ice)}
 <nav><a href="#work" data-t="1"></a><a href="#skills" data-t="2"></a><a href="#process" data-t="3"></a></nav><div class="tools"><select aria-label="Idioma" id="lang"><option>PT</option><option>EN</option><option>ES</option></select><a class="btn" href="#contact" data-t="4"></a><button id="menu" aria-expanded="false">Menu</button></div></header>
 <main><div class="track"><div class="scene"><canvas id="wing" aria-hidden="true"></canvas><section class="hero"><svg class="wordmark" viewBox="0 0 1000 161" aria-label="Polygon"><text x="-6" y="148" textLength="999" lengthAdjust="spacingAndGlyphs">POLYGO<tspan fill="#ff6927">N</tspan></text></svg><div class="pitch"><small data-t="5"></small><h1>Gabriel<br><span>de Paula</span></h1></div><div class="bio"><p data-t="6"></p><div class="actions"><a class="btn primary" href="#work" data-t="7"></a><button class="terminal" data-t="8" aria-expanded="false"></button></div></div><div id="console" hidden><div class="row">polygon.sh <button id="close" aria-label="Fechar">✕</button></div><div id="log" aria-live="polite"></div><form id="shell">❯ <input id="cmd" autocomplete="off" aria-label="Comando"></form></div>
 <div class="instrument"><canvas id="object" aria-hidden="true"></canvas></div>
-<div class="rail row"><span class="micro">GP — POLYGON &nbsp; / &nbsp; <span id="angle">0°</span></span><div class="modes"><button aria-pressed="false" data-t="9"></button><button aria-pressed="false" data-t="10"></button><button aria-pressed="true" data-t="11"></button><button id="pause" aria-label="Pausar" aria-pressed="false">Ⅱ</button></div></div></section></div></div>
+<div class="rail row"><span class="micro">GP — POLYGON &nbsp; / &nbsp; <span id="angle">0°</span></span><div class="modes"><span data-t="9" style="padding:0 12px;font:11px monospace;text-transform:uppercase;color:#eee"></span><button id="pause" aria-label="Pausar" aria-pressed="false">Ⅱ</button></div></div></section></div></div>
 <section class="block" id="work"><small>01 / <span data-t="1"></span></small><h2 data-t="12"></h2>
 <article><div class="screen"><div class="row"><small>USDT / BRL</small><div id="period"><button aria-pressed=true>24H</button> <button>7D</button> <button>30D</button></div></div><strong id="price"></strong><svg id="chart" viewBox="0 0 440 155"></svg><div class="row"><small data-t="13"></small><small id="delta"></small></div></div><div id="case0"></div></article>
 <article><div class="screen" id="sales"><small data-t="14"></small><strong id="margin"></strong><label><span data-t="15"></span><output id="val"></output><input type="range" min="120" max="650" value="360" id="sale"></label><label><span data-t="16"></span><output id="rate"></output><input type="range" min="0" max="30" value="14" id="fee"></label><small data-t="17"></small></div><div id="case1"></div></article>
@@ -73,7 +73,7 @@ const words=[
 'PT|Projetos|Tecnologias|Processo|Contato →|Engenheiro full stack / Brasil|Crio sistemas web que transformam dados em decisões, da cotação de ativos à margem de uma venda.|Ver projetos ↓|Terminal|Partículas|Malha|Metal|Sistemas e sites.|Dados simulados|Margem estimada|Preço de venda|Taxa do canal|Simulação · custo fixo de R$ 100|Tecnologias.|Como trabalho.|Vamos construir juntos?|Abrir projeto ↗|Por dentro do projeto|Digite help para ver os comandos.|Pausar|Retomar',
 'EN|Projects|Stack|Process|Contact →|Full-stack engineer / Brazil|I build web systems that turn data into decisions, from asset prices to sales margins.|View work ↓|Terminal|Particles|Mesh|Metal|Systems and sites.|Simulated data|Estimated margin|Sale price|Channel fee|Simulation · fixed cost R$ 100|Technologies.|How I work.|Let’s build together.|Open project ↗|Inside the project|Type help for commands.|Pause|Resume',
 'ES|Proyectos|Tecnologías|Proceso|Contacto ↗|Ingeniero full stack / Brasil|Creo sistemas web que convierten datos en decisiones, desde cotizaciones hasta márgenes de venta.|Ver proyectos ↓|Terminal|Partículas|Malla|Metal|Sistemas y sitios.|Datos simulados|Margen estimado|Precio de venta|Comisión|Simulación · costo fijo R$ 100|Tecnologías.|Cómo trabajo.|¿Creamos juntos?|Abrir proyecto ↗|Sobre el proyecto|Escribe help para ver los comandos.|Pausar|Reanudar'].map(a=>a.split('|'))
-let L=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,mode=2
+let L=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 const tr=s=>s.split('|')[L],data=["https://monitorport.vercel.app/", "https://portoportifolio.vercel.app/", "https://pastabeach.vercel.app/"]
 function glyph(i){
 let svg='<svg aria-hidden="true" viewBox="0 0 140 80" fill="none" stroke="#ff864c" stroke-width=".85">'
@@ -121,47 +121,39 @@ for(let j=0;j<N;j++){
  let r=82+13*cos(t*3)+4*cos(4*u+t*6)
  mesh.push([X+nx*r,Y+ny*r,Z+nz*r,nx,ny,nz])
  }}
-const faces=[]
-for(let i=0;i<N*M;i++){let j=i%M===M-1?i-M+1:i+1;faces.push([i,j,(j+M)%(N*M),(i+M)%(N*M),0])}
-const points=mesh.map(()=>[0,0,0,0,0,0])
-const colors=[[],[]]
-for(let j=0;j<256;j++){colors[0].push('rgb('+[j,Math.max(0,j*1.08-10),j*1.08].join(',')+')');colors[1].push('rgb('+[Math.min(255,j*2.4),j*.92,Math.max(0,j*.92-96)].join(',')+')')}
+const points=new Float32Array(mesh.length*2)
+const particles=mesh.map(([u,v,w],i)=>{
+ const t=Math.floor(i/M)%(N/2)/(N/2-1),angle=i%M*2*PI/M
+ return {u,v,w,t,angle,seed:sin(i*71.32)*sin(i*7.3),hand:i<N*M/2?-1:1}
+})
+const angleLabel=$('#angle')
 function wake(){if(visible&&!raf)raf=requestAnimationFrame(draw)}
+let projected=false
 function draw(now){
- raf=0;if(!visible)return
- if(!paused&&now-last<38){wake();return}
- if(!paused&&!progress){rot+=Math.min(now-last,60)*.000094;x+=(ax-x)*.085;y+=(ay-y)*.085}
- last=now;let a=rot+x*.51-.34,b=.45+y*.54,ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b)
+ raf=0
+ if(!visible)return
+ if(progress&&projected){unfold();return}
+ if(!progress)g.clearRect(0,0,sw,sh)
+ if(!paused&&!progress){
+ rot+=Math.min(now-last,60)*.000094;x+=(ax-x)*.085;y+=(ay-y)*.085
+ }
+ last=now
+ const a=rot+x*.51-.34,b=.45+y*.54,ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b)
  c.clearRect(0,0,1040,1040)
- for(let i=0;i<mesh.length;i++){
- let [u,v,w,n,m,o]=mesh[i],U=ca*u-sa*v,V=sa*u+ca*v,Z=sb*V+cb*w,K=1190/(1230-Z),p=points[i]
- p[0]=520+U*K;p[1]=520+(V*cb-w*sb)*K;p[2]=Z
- p[3]=ca*n-sa*m;p[4]=cb*(sa*n+ca*m)-sb*o;p[5]=sb*(sa*n+ca*m)+cb*o
+ for(let i=0;i<particles.length;i++){
+ if(i===0||i===particles.length/2)c.fillStyle=i?'#d8e6ff':'#ff6826'
+ const {u,v,w}=particles[i],U=ca*u-sa*v,V=sa*u+ca*v,Z=sb*V+cb*w,K=1190/(1230-Z)
+ const X=520+U*K,Y=520+(V*cb-w*sb)*K
+ points[i*2]=X;points[i*2+1]=Y
+ const depth=(Z+275)/550,r=2.1+depth*2.6
+ c.globalAlpha=.34+depth*.61
+ c.fillRect(X,Y,r,r)
  }
- unfold()
- if(progress>=.24)return
- for(const f of faces)f[4]=points[f[0]][2]+points[f[2]][2]
- faces.sort((a,b)=>a[4]-b[4])
- c.globalCompositeOperation=mode===0?'lighter':'source-over'
- for(let i=0;i<faces.length;i++){
- const [j,k,l,m,z]=faces[i],A=points[j],B=points[k],C=points[l],D=points[m]
- let hot=j<N*M*.49,depth=Math.min(1,Math.max(0,(z+550)/1100))
- if(mode===0){
- c.fillStyle=hot?'#ff6826':'#d8e6ff';c.globalAlpha=.24+depth*.72
- for(let q=0;q<4;q++){let t=q*.25,r=1.2+depth*2;c.fillRect(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,r,r)}
- continue
- }
- const nx=A[3],ny=A[4],nz=A[5]
- if(nz<-.18&&mode===2)continue
- c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.lineTo(C[0],C[1]);c.lineTo(D[0],D[1]);c.closePath()
- if(mode===1){c.strokeStyle=hot?'#ff6528':'#d4d9e7';c.globalAlpha=.06+.64*depth;c.lineWidth=1.2;c.stroke();continue}
- let ref=2*nz*(ny*.83+nx*.44)+.23*sin(7*nx)
- let light=24+56*Math.abs(ref)+157*Math.pow(Math.max(0,cos(5.9*ref+1.3)),5)+118*Math.pow(Math.abs(1-nz),4)+62*Math.max(0,-ny)
- let value=Math.min(255,Math.floor(light*(.48+.67*depth)))
- c.fillStyle=colors[+hot][value];c.strokeStyle=c.fillStyle;c.lineWidth=1.55;c.fill();c.stroke()
- c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.lineWidth=1.9;c.strokeStyle=j%(M*2)<M?'#ffffff83':'#080502be';c.stroke()
- }
- c.globalAlpha=1;$('#angle').textContent=((Math.round(a*180/PI)%360+360)%360)+'°';if(!paused)wake()
+ projected=true
+ const label=((Math.round(a*180/PI)%360+360)%360)+'°'
+ if(angleLabel.textContent!==label)angleLabel.textContent=label
+ if(progress)unfold()
+ else if(!paused)wake()
 }
 const scene=$('.scene'),track=$('.track'),wing=$('#wing'),g=wing.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -170,18 +162,20 @@ const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function measure(){
  const box=scene.getBoundingClientRect(),obj=c.canvas.getBoundingClientRect()
  sw=box.width;sh=box.height;size=obj.width;left=obj.left-box.left;topY=obj.top-box.top
- const scale=Math.min(devicePixelRatio,1.6,2000/sw)
+ const scale=Math.min(devicePixelRatio,1.25,1440/sw)
  wing.width=sw*scale;wing.height=sh*scale;g.setTransform(scale,0,0,scale,0,0)
  const offset=Math.min(0,innerHeight-sh)
  scene.style.top=offset+'px'
  start=track.getBoundingClientRect().top+scrollY-offset
  travel=track.offsetHeight-sh
- follow()
+ follow();wake()
 }
 function follow(){
  const p=reduced.matches?0:Math.min(1,Math.max(0,(scrollY-start)/Math.max(1,travel)))
  if(p===progress)return
+ const previous=progress
  progress=p
+ if(p>.32&&previous>.32){wake();return}
  const fade=ease(p/.32)
  scene.style.setProperty('--copy',1-fade)
  scene.style.setProperty('--solid',1-ease(p/.24))
@@ -189,30 +183,22 @@ function follow(){
  wake()
 }
 function unfold(){
- const p=progress,open=ease((p-.085)/.9),blend=ease(p/.24)
+ const open=ease((progress-.085)/.9),bend=sin(open*PI),f=size/1040*(1-open)
+ const unit=Math.max(1.35,Math.min(3.4,sw/420))
  g.clearRect(0,0,sw,sh)
- if(!p)return
- g.globalCompositeOperation='lighter'
- const unit=Math.max(.85,Math.min(2.1,sw/780))
- for(let j=0;j<N;j++){
- const hand=j<N/2?-1:1,t=(j%(N/2))/(N/2-1),phase=6.5*t+open*2.4
- g.fillStyle=hand<0?'#ff6927':'#c8d9ff'
- for(let k=0;k<M;k++){
- const i=j*M+k,A=points[i],B=points[(i+M)%points.length]
- const seed=sin(i*71.32)*sin(i*7.3),v=k/M*2*PI
- const spread=.065+.44*t,depth=cos(v+phase)
- const wy=.5+spread*(.69*sin(v+phase)+.26*sin(phase+v*2)+.17*seed)+.095*sin(phase*1.5)*hand
+ const blend=ease(progress/.24)
+ for(let i=0;i<particles.length;i++){
+ if(i===0||i===particles.length/2)g.fillStyle=i?'#c8d9ff':'#ff6927'
+ const {hand,t,angle:v,seed}=particles[i],phase=6.5*t+open*2.4
+ const depth=cos(v+phase)
+ const wy=.5+(.065+.44*t)*(.69*sin(v+phase)+.26*sin(phase+v*2)+.17*seed)+.095*sin(phase*1.5)*hand
  const wx=.5+hand*(.535*t+.038*sin(v+phase*1.6)+.04*seed*t)
- const bend=sin(open*PI)
- const dx=sw*wx*open+left*(1-open)+bend*sw*.085*cos(v+phase)
- const dy=sh*wy*open+topY*(1-open)+bend*sh*.11*sin(v+phase)
- const f=size/1040*(1-open),r=unit*(.85+.42*depth+.31*seed)
- g.globalAlpha=blend*(.51+.28*depth+.16*seed)
- for(let q=0;q<3;q++){
- const u=q/3
- g.fillRect(dx+(A[0]+u*(B[0]-A[0]))*f+open*u*sw*.005*hand,dy+(A[1]+u*(B[1]-A[1]))*f+open*u*sh*.012*depth,r,r)
+ const X=sw*wx*open+left*(1-open)+bend*sw*.085*depth+points[i*2]*f
+ const Y=sh*wy*open+topY*(1-open)+bend*sh*.11*sin(v+phase)+points[i*2+1]*f
+ const r=unit*(.91+.37*depth+.27*seed)
+ g.globalAlpha=blend*(.59+.25*depth+.14*seed)
+ g.fillRect(X,Y,r,r)
  }
- }}
 }
 new ResizeObserver(measure).observe(scene)
 addEventListener('scroll',follow,{passive:true})
@@ -222,7 +208,7 @@ measure()
 
 function pauseLabel(){$('#pause').textContent=paused?'▷':'Ⅱ';$('#pause').setAttribute('aria-pressed',paused);$('#pause').setAttribute('aria-label',words[L][paused?25:24])}
 $('#pause').onclick=()=>{paused=!paused;pauseLabel();wake()}
-group('.modes button:not(#pause)',i=>{mode=i;wake()})
+
 $('.hero').onpointermove=e=>{ax=e.clientX/innerWidth*2-1;ay=e.clientY/innerHeight*2-1}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(scene)
 translate();wake()
