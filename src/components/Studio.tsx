@@ -237,11 +237,11 @@ export default function Studio({
           {menu ? "Fechar" : "Menu"}
         </button>
       </header>
-      <section className="opening">
+      <ParticleHero>
         <div className="word">
           CONNEC<span>X</span>
         </div>
-        <Orbit />
+        <canvas aria-hidden="true" width="1040" height="1040" />
         <div className="pitch">
           <small>Estúdio digital / Brasil</small>
           <h1>
@@ -256,7 +256,7 @@ export default function Studio({
             Explorar projetos ↓
           </a>
         </div>
-      </section>
+      </ParticleHero>
       <section id="servicos" className="block">
         <small>01 / Serviços</small>
         <div className="serviceTitle">
@@ -515,5 +515,270 @@ export default function Studio({
         </a>
       </dialog>
     </main>
+  );
+}
+
+function ParticleHero({ children }: { children: React.ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const track = root.current!;
+    const scene = track.querySelector<HTMLElement>(".cxScene")!;
+    const opening = track.querySelector<HTMLElement>(".opening")!;
+    const wing = track.querySelector<HTMLCanvasElement>(".cxWing")!;
+    const c = opening.querySelector("canvas")!.getContext("2d")!;
+    const g = wing.getContext("2d")!;
+    const { sin, cos, PI } = Math;
+    let paused = false;
+    const pause = opening.querySelector("button")!;
+    function toggle() {
+      paused = !paused;
+      pause.textContent = paused ? "▷" : "Ⅱ";
+      pause.setAttribute(
+        "aria-label",
+        paused ? "Retomar animação" : "Pausar animação",
+      );
+      wake();
+    }
+    let rot = 0,
+      ax = 0,
+      ay = 0,
+      x = 0,
+      y = 0,
+      visible = true,
+      raf = 0,
+      last = 0;
+    const N = 216,
+      M = 32,
+      mesh: number[][] = [];
+    function knot(t: number) {
+      const r = 242 + 95 * cos(3 * t + 0.45);
+      return [r * cos(2 * t), r * sin(2 * t), 138 * sin(3 * t + 0.45)];
+    }
+    for (let j = 0; j < N; j++) {
+      const t = (j * 2 * PI) / N,
+        [X, Y, Z] = knot(t),
+        [a, b, d] = knot(t + 0.001),
+        dx = a - X,
+        dy = b - Y,
+        dz = d - Z,
+        h = Math.hypot(dx, dy),
+        l = Math.hypot(h, dz);
+      for (let k = 0; k < M; k++) {
+        const u = (k * PI * 2) / M,
+          v = cos(u),
+          w = sin(u);
+        const nx = (-dy / h) * v - ((dx * dz) / h / l) * w,
+          ny = (dx / h) * v - ((dy * dz) / h / l) * w,
+          nz = (h / l) * w;
+        const r = 82 + 13 * cos(t * 3) + 4 * cos(4 * u + t * 6);
+        mesh.push([X + nx * r, Y + ny * r, Z + nz * r, nx, ny, nz]);
+      }
+    }
+    const points = new Float32Array(mesh.length * 2);
+    const particles = mesh.map(([u, v, w], i) => {
+      const t = (Math.floor(i / M) % (N / 2)) / (N / 2 - 1),
+        angle = ((i % M) * 2 * PI) / M;
+      return {
+        u,
+        v,
+        w,
+        t,
+        angle,
+        seed: sin(i * 71.32) * sin(i * 7.3),
+        hand: i < (N * M) / 2 ? -1 : 1,
+      };
+    });
+
+    function wake() {
+      if (visible && !raf) raf = requestAnimationFrame(draw);
+    }
+    let projected = false;
+    function draw(now: number) {
+      raf = 0;
+      if (!visible) return;
+      if (progress && projected) {
+        unfold();
+        return;
+      }
+      if (!progress && wingVisible) {
+        g.clearRect(0, 0, sw, sh);
+        wingVisible = false;
+      }
+      if (!paused && !reduced.matches && !progress) {
+        rot += Math.min(now - last, 60) * 0.000094;
+        x += (ax - x) * 0.085;
+        y += (ay - y) * 0.085;
+      }
+      last = now;
+      const a = rot + x * 0.51 - 0.34,
+        b = 0.45 + y * 0.54,
+        ca = cos(a),
+        sa = sin(a),
+        cb = cos(b),
+        sb = sin(b);
+      c.clearRect(0, 0, 1040, 1040);
+      for (let i = 0; i < particles.length; i++) {
+        if (i === 0 || i === particles.length / 2)
+          c.fillStyle = i ? "#d8e6ff" : "#ff6826";
+        const { u, v, w } = particles[i],
+          U = ca * u - sa * v,
+          V = sa * u + ca * v,
+          Z = sb * V + cb * w,
+          K = 1190 / (1230 - Z);
+        const X = 520 + U * K,
+          Y = 520 + (V * cb - w * sb) * K;
+        points[i * 2] = X;
+        points[i * 2 + 1] = Y;
+        const depth = (Z + 275) / 550,
+          r = 2.1 + depth * 2.6;
+        c.globalAlpha = 0.34 + depth * 0.61;
+        c.fillRect(X, Y, r, r);
+      }
+      projected = true;
+      if (progress) unfold();
+      else if (!paused && !reduced.matches) wake();
+    }
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let progress = 0,
+      sw = 0,
+      sh = 0,
+      left = 0,
+      topY = 0,
+      size = 0,
+      travel = 0,
+      start = 0;
+    const ease = (t: number) => {
+      t = Math.max(0, Math.min(1, t));
+      return t * t * (3 - 2 * t);
+    };
+    function measure() {
+      const box = scene.getBoundingClientRect(),
+        obj = c.canvas.getBoundingClientRect();
+      sw = box.width;
+      sh = box.height;
+      size = obj.width;
+      left = obj.left - box.left;
+      topY = obj.top - box.top;
+      const scale = Math.min(devicePixelRatio, 1.25, 1440 / sw);
+      wing.width = Math.round(sw * scale);
+      wing.height = Math.round(sh * scale);
+      g.setTransform(wing.width / sw, 0, 0, wing.height / sh, 0, 0);
+      const offset = Math.min(0, innerHeight - sh);
+      scene.style.top = offset + "px";
+      start = track.getBoundingClientRect().top + scrollY - offset;
+      travel = track.offsetHeight - sh;
+      follow();
+      wake();
+    }
+    function follow() {
+      const p = reduced.matches
+        ? 0
+        : Math.min(1, Math.max(0, (scrollY - start) / Math.max(1, travel)));
+      if (p === progress) return;
+      const previous = progress;
+      progress = p;
+      if (p > 0.32 && previous > 0.32) {
+        wake();
+        return;
+      }
+      const fade = ease(p / 0.32);
+      scene.style.setProperty("--copy", String(1 - fade));
+      scene.style.setProperty("--solid", String(1 - ease(p / 0.24)));
+      opening.inert = fade === 1;
+      wake();
+    }
+    let wingVisible = false;
+    function unfold() {
+      wingVisible = true;
+      const open = ease((progress - 0.085) / 0.9),
+        bend = sin(open * PI),
+        f = (size / 1040) * (1 - open);
+      const unit = Math.max(1.35, Math.min(3.4, sw / 420));
+      g.clearRect(0, 0, sw, sh);
+      const blend = ease(progress / 0.24);
+      for (let i = 0; i < particles.length; i++) {
+        if (i === 0 || i === particles.length / 2)
+          g.fillStyle = i ? "#c8d9ff" : "#ff6927";
+        const { hand, t, angle: v, seed } = particles[i],
+          phase = 6.5 * t + open * 2.4;
+        const depth = cos(v + phase);
+        const wy =
+          0.5 +
+          (0.065 + 0.44 * t) *
+            (0.69 * sin(v + phase) + 0.26 * sin(phase + v * 2) + 0.17 * seed) +
+          0.095 * sin(phase * 1.5) * hand;
+        const wx =
+          0.5 +
+          hand * (0.535 * t + 0.038 * sin(v + phase * 1.6) + 0.04 * seed * t);
+        const X =
+          sw * wx * open +
+          left * (1 - open) +
+          bend * sw * 0.085 * depth +
+          points[i * 2] * f;
+        const Y =
+          sh * wy * open +
+          topY * (1 - open) +
+          bend * sh * 0.11 * sin(v + phase) +
+          points[i * 2 + 1] * f;
+        const r = unit * (0.91 + 0.37 * depth + 0.27 * seed);
+        g.globalAlpha = blend * (0.59 + 0.25 * depth + 0.14 * seed);
+        g.fillRect(X, Y, r, r);
+      }
+    }
+
+    const resize = new ResizeObserver(measure);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      wake();
+    });
+    const pointer = (e: PointerEvent) => {
+      ax = (e.clientX / innerWidth) * 2 - 1;
+      ay = (e.clientY / innerHeight) * 2 - 1;
+    };
+    resize.observe(scene);
+    observer.observe(scene);
+    opening.addEventListener("pointermove", pointer);
+    pause.addEventListener("click", toggle);
+    window.addEventListener("scroll", follow, { passive: true });
+    window.addEventListener("resize", measure);
+    reduced.addEventListener("change", measure);
+    measure();
+    return () => {
+      visible = false;
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      resize.disconnect();
+      window.removeEventListener("scroll", follow);
+      window.removeEventListener("resize", measure);
+      reduced.removeEventListener("change", measure);
+      opening.removeEventListener("pointermove", pointer);
+      pause.removeEventListener("click", toggle);
+    };
+  }, []);
+  return (
+    <div ref={root} className="cxTrack">
+      <style>{`
+.cx .cxScene{position:relative}
+.cx .cxWing{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.cx .cxScene .opening canvas{animation:none;opacity:var(--solid,1)}
+.cx .cxScene .opening > :not(canvas){opacity:var(--copy,1)}
+.cx .cxPause{position:absolute;top:16vw;right:4vw;width:36px;height:36px;border:1px solid #ffffff44;border-radius:50%;background:#111;color:white}
+@media(max-width:760px){.cx .cxPause{top:21vw;right:5vw}}
+@media(prefers-reduced-motion:no-preference){
+.cxTrack:after{content:"";display:block;height:125svh}
+.cx .cxScene{position:sticky;min-height:100svh}
+}
+@media(prefers-reduced-motion:reduce){.cx .cxPause{display:none}}
+`}</style>
+      <div className="cxScene">
+        <canvas className="cxWing" aria-hidden="true" />
+        <section className="opening">
+          {children}
+          <button className="cxPause" aria-label="Pausar animação">
+            Ⅱ
+          </button>
+        </section>
+      </div>
+    </div>
   );
 }
